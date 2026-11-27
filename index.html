@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mi recetario</title>
-<meta name="theme-color" content="#b8321f">
+<title>Recetas de familia</title>
+<meta name="theme-color" content="#c8102e">
 <meta name="description" content="Tu cuaderno de recetas: en texto o en foto, con comentarios, categorías y buscador. Funciona sin internet.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Recetario">
+<meta name="apple-mobile-web-app-title" content="Recetas">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
@@ -18,21 +18,21 @@
 /* VOICE  cálida, casera, tranquila: el cuaderno de recetas de la familia
    IDEA   un cuaderno espiralado de tapa roja, con pestañas por categoría y hojas rayadas con margen
    PICTURE la tapa con espiral arriba; cada receta es una hoja rayada; las fotos manuscritas se ven grandes
-   COLOUR tapa roja, hoja blanca rayada en celeste con margen rojo, tinta azul de birome; de noche, escritorio oscuro
+   COLOUR rojo, blanco, azul y negro: tapa roja, hoja blanca rayada en celeste con margen rojo, tinta azul, texto negro
    TYPE   Caveat (letra a mano) para títulos, Nunito Sans para leer; LAYOUT una columna de hasta 760px */
 :root{
-  --desk:#efe9df;--paper:#fffdf8;--ink:#2a2118;--soft:#6e6255;--pen:#1f3f7a;
-  --rule:#d5e3f1;--margin:#e8a2a0;--cover:#b8321f;--cover2:#962713;--coverink:#fff8ee;
-  --acc:#b8321f;--chip:#f6efe3;--line:#e4dccf;--ok:#2f6b3a;--shadow:0 1px 2px rgba(60,40,20,.08),0 6px 18px rgba(60,40,20,.08);
+  --desk:#eef1f6;--paper:#ffffff;--ink:#111111;--soft:#5b6270;--pen:#1d3f8c;
+  --rule:#d6e2f3;--margin:#ef9a9a;--cover:#c8102e;--cover2:#9e0c24;--coverink:#ffffff;
+  --acc:#c8102e;--chip:#e9eef7;--line:#d9dfe9;--ok:#1d3f8c;--shadow:0 1px 2px rgba(10,20,40,.08),0 6px 18px rgba(10,20,40,.08);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --desk:#15120e;--paper:#211c16;--ink:#f1eadf;--soft:#b5a998;--pen:#a9c4ff;
-  --rule:#2d3540;--margin:#6e2c25;--cover:#8f2717;--cover2:#6f1d10;--coverink:#ffeedd;
-  --acc:#ff8a6b;--chip:#2b241c;--line:#3a3128;--ok:#8fd19b;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35)}}
+  --desk:#0b0c10;--paper:#16181f;--ink:#f3f4f6;--soft:#a3a9b6;--pen:#93b4ff;
+  --rule:#263042;--margin:#6b2330;--cover:#b3122b;--cover2:#8a0d21;--coverink:#ffffff;
+  --acc:#ff6b7d;--chip:#222632;--line:#2e3340;--ok:#93b4ff;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.4)}}
 :root[data-theme=dark]{
-  --desk:#15120e;--paper:#211c16;--ink:#f1eadf;--soft:#b5a998;--pen:#a9c4ff;
-  --rule:#2d3540;--margin:#6e2c25;--cover:#8f2717;--cover2:#6f1d10;--coverink:#ffeedd;
-  --acc:#ff8a6b;--chip:#2b241c;--line:#3a3128;--ok:#8fd19b;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35)}
+  --desk:#0b0c10;--paper:#16181f;--ink:#f3f4f6;--soft:#a3a9b6;--pen:#93b4ff;
+  --rule:#263042;--margin:#6b2330;--cover:#b3122b;--cover2:#8a0d21;--coverink:#ffffff;
+  --acc:#ff6b7d;--chip:#222632;--line:#2e3340;--ok:#93b4ff;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.4)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:96px}
@@ -45,7 +45,7 @@ a{color:inherit}
 .cover{background:var(--cover);color:var(--coverink);position:relative;padding:22px 0 34px}
 .cover::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:22px;
   background:radial-gradient(circle at 50% 70%,var(--desk) 0 5px,transparent 5.5px) 0 0/28px 22px repeat-x,
-             radial-gradient(ellipse at 50% 35%,transparent 0 6px,#d9d2c5 6.5px 9px,transparent 9.5px) 0 -4px/28px 22px repeat-x}
+             radial-gradient(ellipse at 50% 35%,transparent 0 6px,#d7dbe3 6.5px 9px,transparent 9.5px) 0 -4px/28px 22px repeat-x}
 .cover .wrap{display:flex;align-items:center;gap:12px}
 .cover h1{font-size:46px;line-height:1.05;margin:0;flex:1;text-wrap:balance}
 .cover p{margin:2px 0 0;opacity:.85;font-size:15px}
@@ -65,7 +65,7 @@ a{color:inherit}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;border:1.5px solid var(--line);background:var(--chip);border-radius:12px 12px 4px 4px;padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:15px}
-.tab[aria-pressed=true]{background:var(--cover);border-color:var(--cover);color:var(--coverink)}
+.tab[aria-pressed=true]{background:var(--pen);border-color:var(--pen);color:#fff}
 .tab small{opacity:.7;font-weight:400;margin-left:4px}
 .row{display:flex;align-items:center;gap:10px;justify-content:space-between;color:var(--soft);font-size:14px;padding:6px 2px}
 .row select{background:transparent;border:0;color:var(--soft);font-size:14px;min-height:36px}
@@ -116,7 +116,7 @@ a{color:inherit}
 .btn{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:600;font-size:15px;text-decoration:none}
 .btn svg{width:20px;height:20px}
 .btn.pri{background:var(--cover);border-color:var(--cover);color:var(--coverink)}
-.btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.btn.wa{background:var(--pen);border-color:var(--pen);color:#fff}
 .btn.danger{color:var(--acc)}
 .btn:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--pen);outline-offset:2px}
@@ -154,7 +154,7 @@ textarea.in{min-height:140px;line-height:1.5;resize:vertical}
 .empty .hand{font-size:34px;color:var(--pen);line-height:1.1}
 
 /* Botón nueva receta */
-.fab{position:fixed;right:max(16px,calc(50vw - 366px));bottom:max(18px,env(safe-area-inset-bottom));z-index:6;border:0;background:var(--cover);color:var(--coverink);border-radius:18px;min-height:56px;padding:0 20px;font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(120,30,10,.35);cursor:pointer}
+.fab{position:fixed;right:max(16px,calc(50vw - 366px));bottom:max(18px,env(safe-area-inset-bottom));z-index:6;border:0;background:var(--cover);color:var(--coverink);border-radius:18px;min-height:56px;padding:0 20px;font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(150,10,30,.35);cursor:pointer}
 .fab svg{width:22px;height:22px}
 .fab[hidden]{display:none}
 
@@ -184,6 +184,17 @@ textarea.in{min-height:140px;line-height:1.5;resize:vertical}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:480px){.cover h1{font-size:40px}.page{padding:32px 14px 32px 56px;background-image:linear-gradient(90deg,transparent 40px,var(--margin) 40px 42px,transparent 42px),repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px)}.gallery,.coverimg{margin-left:-42px}.gallery button{flex-basis:94%}.two{grid-template-columns:1fr}.card{grid-template-columns:76px minmax(0,1fr);background-image:linear-gradient(90deg,transparent 98px,var(--margin) 98px 99.5px,transparent 99.5px)}.thumb{width:76px;height:76px}}
+/* Recorte de foto y pantalla encendida */
+.cropbox{display:grid;place-items:center;background:#0b0c10;border-radius:12px;padding:8px;min-height:180px}
+#cc{touch-action:none;display:block;cursor:crosshair;max-width:100%}
+input[type=range]{width:100%;accent-color:var(--pen);min-height:32px}
+.awake{border:0;background:var(--chip);border-radius:99px;padding:0 12px;min-height:32px;font-size:14px;cursor:pointer;color:var(--soft);margin-top:4px}
+.awake[aria-pressed=true]{background:var(--pen);color:#fff}
+a.choice{color:inherit;text-decoration:none}
+.upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:15;width:min(640px,calc(100vw - 24px));background:var(--pen);color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 8px 24px rgba(10,20,60,.35)}
+.upd .btn{background:#fff;border-color:#fff;color:var(--pen)}
+.news{margin:0;padding-left:20px;display:grid;gap:6px}
+.ver{color:var(--soft);font-size:13px;text-align:center;margin:8px 0 24px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -202,11 +213,11 @@ textarea.in{min-height:140px;line-height:1.5;resize:vertical}
   <div class="stage" id="vstage"><img id="vimg" alt="Foto de la receta"></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<input type="file" id="fImport" class="sr" accept=".pdf,.docx,.doc,.txt,.md,text/plain,application/pdf,image/*">
+<input type="file" id="fImport" class="sr" accept=".pdf,.docx,.doc,.txt,.md,.json,.receta,text/plain,application/json,application/pdf,image/*">
 <input type="file" id="fPhotos" class="sr" accept="image/*" multiple>
 <input type="file" id="fCover" class="sr" accept="image/*">
 <input type="file" id="fComment" class="sr" accept="image/*">
-<input type="file" id="fBackup" class="sr" accept=".json,application/json">
+<input type="file" id="fBackup" class="sr" accept=".json,.txt,application/json,text/plain">
 
 <script>
 {
@@ -218,6 +229,8 @@ const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_W='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const MAMMOTH='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+const APP_VERSION=2;
+const NOVEDADES=['Enviá una receta a otro recetario: llega completa, con fotos, y la otra persona la agrega sin cargar nada.','Nuevo “Pegar texto”: copiá el texto de una foto con Google Lens o el iPhone y la app separa la receta sola.','Antes de leer una foto podés recortarla, girarla y enderezarla, y se mejora el contraste para leer mejor.','La pantalla no se apaga mientras mirás una receta (lo podés desactivar).','Nuevo nombre: Recetas de familia, con nuevos colores: rojo, blanco, azul y negro.','Avisos cuando haya una versión nueva.'];
 const DEFAULT_CATS=['Dulces','Saladas','Panes y masas','Bebidas','Salsas y aderezos'];
 const I={
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
@@ -230,6 +243,8 @@ const I={
   star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>',
   starO:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>',
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v18M12 8h4"/></svg>',
+  paste:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>',
   text:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M5 11h14M5 16h9"/></svg>'
 };
 
@@ -242,7 +257,7 @@ const get=(store,key)=>idb?req(store,'readonly',s=>s.get(key)):Promise.resolve(m
 const del=(store,key)=>idb?req(store,'readwrite',s=>s.delete(key)):(mem[store].delete(key),Promise.resolve());
 const all=store=>idb?req(store,'readonly',s=>s.getAll()):Promise.resolve([...mem[store].values()]);
 
-const S={recipes:[],cats:[],q:'',tab:'all',sort:'recent',draft:null,share:null,shareFor:null,commentImg:null,viewer:{ids:[],i:0,z:1},backup:null,lastBackup:0,installEvt:null};
+const S={recipes:[],cats:[],q:'',tab:'all',sort:'recent',draft:null,share:null,shareFor:null,commentImg:null,viewer:{ids:[],i:0,z:1},backup:null,lastBackup:0,installEvt:null,awake:true,awakeWanted:false,shareRec:null};
 const byId=id=>S.recipes.find(r=>r.id===id);
 
 /* ---------- Imágenes ---------- */
@@ -261,6 +276,46 @@ const loadScript=src=>loaded[src]||(loaded[src]=new Promise((res,rej)=>{const s=
 async function pdfText(file){await loadScript(PDFJS);pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_W;const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let t='';for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i);const c=await p.getTextContent();for(const it of c.items){t+=(it.str||'')+(it.hasEOL?'\n':'')}t+='\n'}return t}
 async function docxText(file){await loadScript(MAMMOTH);const r=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return r.value}
 async function ocr(blobs){await loadScript(TESS);const n=blobs.length;let done=0;const w=await Tesseract.createWorker('spa',1,{logger:m=>{if(m.status==='recognizing text')progress((done+m.progress)/n,'Leyendo la letra… '+Math.round((done+m.progress)/n*100)+'%')}});const out=[];for(const b of blobs){const {data}=await w.recognize(b);out.push(data.text);done++}await w.terminate();return out.join('\n\n')}
+
+/* Mejora la foto para leerla: recorte, giro, gris, contraste y tamaño */
+function enhance(src,rc){const k=Math.min(3,Math.max(1,1800/rc.w));const c=document.createElement('canvas');c.width=Math.round(rc.w*k);c.height=Math.round(rc.h*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,rc.x,rc.y,rc.w,rc.h,0,0,c.width,c.height);
+  const d=x.getImageData(0,0,c.width,c.height),p=d.data,hist=new Uint32Array(256);for(let i=0;i<p.length;i+=4){const g=(p[i]*299+p[i+1]*587+p[i+2]*114)/1000|0;p[i]=g;hist[g]++}
+  const tot=p.length/4;let lo=0,hi=255,acc=0;for(let i=0;i<256;i++){acc+=hist[i];if(acc>tot*.02){lo=i;break}}acc=0;for(let i=255;i>=0;i--){acc+=hist[i];if(acc>tot*.02){hi=i;break}}
+  const sp=Math.max(1,hi-lo);for(let i=0;i<p.length;i+=4){let v=(p[i]-lo)*255/sp;v=v<0?0:v>255?255:v;p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0);
+  return new Promise(r=>c.toBlob(r,'image/png'))}
+function cropFlow(blob,label){return new Promise(async res=>{
+  let bmp;try{bmp=await bitmap(blob)}catch(e){res(null);return}
+  let rot=0,fine=0,src=null,rect=null,sc=1,drag=null,raf=0;
+  const s=openSheet(`<h3>Ajustá la foto</h3><p class="hint" style="margin:0">${label?esc(label)+' · ':''}Mové las esquinas para dejar solo la receta y enderezala si hace falta.</p>
+   <div class="cropbox"><canvas id="cc"></canvas></div>
+   <div class="actions"><button class="btn" type="button" data-x="rl">⟲ Girar</button><button class="btn" type="button" data-x="rr">⟳ Girar</button><button class="btn" type="button" data-x="all">Toda la foto</button></div>
+   <label class="field"><span>Enderezar <small id="fv">0°</small></span><input type="range" id="fine" min="-15" max="15" step="0.5" value="0"></label>
+   <div class="actions"><button class="btn pri" type="button" data-x="ok">${I.text}Leer el texto</button><button class="btn" type="button" data-x="cancel">Cancelar</button></div>`);
+  S._ask=()=>res(null);
+  const cv=s.querySelector('#cc'),ctx=cv.getContext('2d');
+  const full=()=>{const m=Math.round(src.width*.03);rect={x:m,y:m,w:src.width-2*m,h:src.height-2*m}};
+  const build=keep=>{const a=(rot+fine)*Math.PI/180,w=bmp.width,h=bmp.height,co=Math.abs(Math.cos(a)),si=Math.abs(Math.sin(a));const W=w*co+h*si,H=w*si+h*co,k=Math.min(1,2400/Math.max(W,H));
+    const old=src;src=document.createElement('canvas');src.width=Math.round(W*k);src.height=Math.round(H*k);const x=src.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,src.width,src.height);x.translate(src.width/2,src.height/2);x.rotate(a);x.scale(k,k);x.drawImage(bmp,-w/2,-h/2);
+    if(!keep||!old||!rect)full();else{const fx=src.width/old.width,fy=src.height/old.height;rect={x:rect.x*fx,y:rect.y*fy,w:Math.min(rect.w*fx,src.width),h:Math.min(rect.h*fy,src.height)};rect.x=Math.min(rect.x,src.width-rect.w);rect.y=Math.min(rect.y,src.height-rect.h)}draw()};
+  const draw=()=>{const box=cv.parentElement,maxW=Math.max(200,box.clientWidth-16),maxH=Math.min(innerHeight*.5,520);sc=Math.min(maxW/src.width,maxH/src.height);cv.width=Math.round(src.width*sc);cv.height=Math.round(src.height*sc);
+    ctx.drawImage(src,0,0,cv.width,cv.height);const r={x:rect.x*sc,y:rect.y*sc,w:rect.w*sc,h:rect.h*sc};ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.rect(0,0,cv.width,cv.height);ctx.rect(r.x,r.y,r.w,r.h);ctx.fill('evenodd');
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(r.x,r.y,r.w,r.h);ctx.fillStyle='#fff';ctx.strokeStyle='#c8102e';ctx.lineWidth=3;for(const [px,py] of [[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h]]){ctx.beginPath();ctx.arc(px,py,11,0,7);ctx.fill();ctx.stroke()}};
+  const pos=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/sc,(e.clientY-b.top)/sc]};
+  const cl=(v,a,b)=>v<a?a:v>b?b:v;
+  cv.addEventListener('pointerdown',e=>{const [px,py]=pos(e);const cs=[[rect.x,rect.y],[rect.x+rect.w,rect.y],[rect.x,rect.y+rect.h],[rect.x+rect.w,rect.y+rect.h]];let ci=-1,best=40/sc;cs.forEach((c,i)=>{const d=Math.hypot(c[0]-px,c[1]-py);if(d<best){best=d;ci=i}});
+    if(ci>=0)drag={c:ci};else if(px>rect.x&&px<rect.x+rect.w&&py>rect.y&&py<rect.y+rect.h)drag={dx:px-rect.x,dy:py-rect.y};if(drag){cv.setPointerCapture(e.pointerId);e.preventDefault()}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;let [px,py]=pos(e);px=cl(px,0,src.width);py=cl(py,0,src.height);
+    if(drag.c===undefined){rect.x=cl(px-drag.dx,0,src.width-rect.w);rect.y=cl(py-drag.dy,0,src.height-rect.h)}
+    else{let x1=rect.x,y1=rect.y,x2=rect.x+rect.w,y2=rect.y+rect.h;const mn=50/sc;if(drag.c%2===0)x1=Math.min(px,x2-mn);else x2=Math.max(px,x1+mn);if(drag.c<2)y1=Math.min(py,y2-mn);else y2=Math.max(py,y1+mn);rect={x:x1,y:y1,w:x2-x1,h:y2-y1}}
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)});
+  const up=()=>{drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  s.querySelector('#fine').addEventListener('input',e=>{fine=+e.target.value;s.querySelector('#fv').textContent=(fine>0?'+':'')+fine+'°';cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>build(true))});
+  s.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',async()=>{const x=b.dataset.x;
+    if(x==='rl'){rot=(rot+270)%360;build(false)}else if(x==='rr'){rot=(rot+90)%360;build(false)}else if(x==='all'){full();draw()}
+    else if(x==='cancel'){closeSheet()}
+    else if(x==='ok'){const out=await enhance(src,{x:Math.round(rect.x),y:Math.round(rect.y),w:Math.round(rect.w),h:Math.round(rect.h)});S._ask=null;closeSheet();res(out)}}));
+  build(false);
+})}
 
 /* Separa un texto en título, ingredientes y pasos */
 const ING_H=/^(ingredientes?|necesit[aá]s|vas a necesitar|para la masa|para el relleno|para la cobertura)\b[\s:.-]*/i;
@@ -315,7 +370,7 @@ function renderList(){
   const tabs=[{k:'all',l:'Todas',n:S.recipes.length},{k:'fav',l:'★ Favoritas',n:S.recipes.filter(r=>r.fav).length},...S.cats.map(c=>({k:c,l:c,n:S.recipes.filter(r=>r.category===c).length})),{k:'foto',l:'De puño y letra',n:S.recipes.filter(r=>r.kind==='foto').length}].filter(t=>t.k==='all'||t.n||t.k===S.tab||S.cats.includes(t.k));
   const list=filtered();
   const oldBackup=S.recipes.length>=3&&(!S.lastBackup||Date.now()-S.lastBackup>30*864e5);
-  app.innerHTML=`<header class="cover"><div class="wrap"><div style="flex:1"><h1 class="hand">Mi recetario</h1><p>${S.recipes.length?S.recipes.length+(S.recipes.length===1?' receta guardada':' recetas guardadas'):'Tu cuaderno de recetas'}</p></div><a class="ibtn" href="#ajustes" aria-label="Ajustes y respaldo">${I.gear}</a></div></header>
+  app.innerHTML=`<header class="cover"><div class="wrap"><div style="flex:1"><h1 class="hand">Recetas de familia</h1><p>${S.recipes.length?S.recipes.length+(S.recipes.length===1?' receta guardada':' recetas guardadas'):'El cuaderno de recetas de la familia'}</p></div><a class="ibtn" href="#ajustes" aria-label="Ajustes y respaldo">${I.gear}</a></div></header>
   <div class="wrap">
     <div class="tools"><label class="search">${I.search}<span class="sr">Buscar</span><input id="q" type="search" placeholder="Buscar por nombre, ingrediente, etiqueta…" value="${esc(S.q)}" autocomplete="off"></label>
     <div class="tabs" role="toolbar" aria-label="Categorías">${tabs.map(t=>`<button class="tab" type="button" data-act="tab" data-k="${esc(t.k)}" aria-pressed="${S.tab===t.k}">${esc(t.l)}<small>${t.n}</small></button>`).join('')}</div></div>
@@ -338,12 +393,13 @@ function renderDetail(id){
   $('#fab').hidden=true;
   const foto=r.kind==='foto';
   const info=[r.category,r.time&&'⏱ '+r.time,r.servings&&'🍽 '+r.servings].filter(Boolean);
-  app.innerHTML=`${bar('Mi recetario','#')}
+  app.innerHTML=`${bar('Recetas de familia','#')}
   <div class="wrap">
   <article class="page">
     <h1>${esc(r.title)}</h1>
     <div class="meta">${info.map(x=>`<span>${esc(x)}</span>`).join('<span>·</span>')}${foto?'<span class="badge">✍ De puño y letra</span>':''}</div>
     ${(r.tags||[]).length?`<div class="tags">${r.tags.map(t=>`<button class="tagbtn" data-act="findtag" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div>`:''}
+    ${'wakeLock' in navigator?`<div><button class="awake" data-act="awake" aria-pressed="${S.awake}">☀ Pantalla ${S.awake?'siempre encendida':'normal'}</button></div>`:''}
     ${foto?`<div class="gallery" id="gal">${(r.photos||[]).map((p,i)=>`<button type="button" data-act="view" data-i="${i}" aria-label="Ver hoja ${i+1} en grande"><img data-img="${esc(p)}" data-size="full" alt="Hoja ${i+1} de la receta"></button>`).join('')}</div><p class="hint">Tocá la foto para verla en grande${(r.photos||[]).length>1?' · deslizá para ver las otras hojas':''}.</p>`:
       `${r.cover?`<div class="coverimg"><img data-img="${esc(r.cover)}" data-size="full" alt="Foto del plato" data-act="viewcover"></div>`:''}
       ${(r.ingredients||[]).length?`<h2>Ingredientes</h2><ul class="ing">${r.ingredients.map(i=>/^— /.test(i)?`<li><b>${esc(i.slice(2))}</b></li>`:`<li><label><input type="checkbox"><span>${esc(i)}</span></label></li>`).join('')}</ul>`:''}
@@ -368,6 +424,7 @@ function renderDetail(id){
   </div>`;
   hydrate(app);
   prepareShare(r);
+  S.awakeWanted=S.awake;keepAwake(S.awake);
 }
 
 /* ---------- Compartir por WhatsApp ---------- */
@@ -380,21 +437,21 @@ async function renderCard(r){
   const lay=draw=>{let y=0;
     x.font=`700 84px ${H}`;const tl=wrapText(x,r.title,W-2*P);const info=[r.category,r.time,r.servings].filter(Boolean).join('  ·  ');
     const hh=70+tl.length*88+(info?56:0)+50;
-    if(draw){x.fillStyle='#b8321f';x.fillRect(0,0,W,hh);x.fillStyle='#fff8ee';x.font=`700 84px ${H}`;tl.forEach((l,i)=>x.fillText(l,P,70+70+i*88));if(info){x.font=`600 34px ${B}`;x.globalAlpha=.9;x.fillText(info,P,70+tl.length*88+40);x.globalAlpha=1}
-      x.fillStyle='#e9e2d6';for(let i=14;i<W;i+=40){x.beginPath();x.arc(i,hh,9,0,7);x.fill()}}
+    if(draw){x.fillStyle='#c8102e';x.fillRect(0,0,W,hh);x.fillStyle='#ffffff';x.font=`700 84px ${H}`;tl.forEach((l,i)=>x.fillText(l,P,70+70+i*88));if(info){x.font=`600 34px ${B}`;x.globalAlpha=.9;x.fillText(info,P,70+tl.length*88+40);x.globalAlpha=1}
+      x.fillStyle='#d7dbe3';for(let i=14;i<W;i+=40){x.beginPath();x.arc(i,hh,9,0,7);x.fill()}}
     y=hh;
     if(cov){const ch=Math.round(W*.6);if(draw){const s=Math.max(W/cov.width,ch/cov.height),w=cov.width*s,h=cov.height*s;x.save();x.beginPath();x.rect(0,y,W,ch);x.clip();x.drawImage(cov,(W-w)/2,y+(ch-h)/2,w,h);x.restore()}y+=ch}
     y+=40;
-    const sec=(t)=>{y+=30;if(draw){x.fillStyle='#b8321f';x.font=`700 56px ${H}`;x.fillText(t,P,y+44)}y+=70};
-    const item=(lead,t)=>{x.font=`400 36px ${B}`;const ls=wrapText(x,t,W-2*P-56);if(draw){x.fillStyle='#b8321f';x.font=`800 36px ${B}`;x.fillText(lead,P,y+38);x.fillStyle='#2a2118';x.font=`400 36px ${B}`;ls.forEach((l,i)=>x.fillText(l,P+56,y+38+i*LH))}y+=ls.length*LH+8};
+    const sec=(t)=>{y+=30;if(draw){x.fillStyle='#1d3f8c';x.font=`700 56px ${H}`;x.fillText(t,P,y+44)}y+=70};
+    const item=(lead,t)=>{x.font=`400 36px ${B}`;const ls=wrapText(x,t,W-2*P-56);if(draw){x.fillStyle='#c8102e';x.font=`800 36px ${B}`;x.fillText(lead,P,y+38);x.fillStyle='#111111';x.font=`400 36px ${B}`;ls.forEach((l,i)=>x.fillText(l,P+56,y+38+i*LH))}y+=ls.length*LH+8};
     const ing=r.ingredients||[];if(ing.length){sec('Ingredientes');ing.forEach(i=>/^— /.test(i)?item('',i.slice(2).toUpperCase()):item('•',i))}
     const st=r.steps||[];if(st.length){sec('Preparación');st.forEach((s,i)=>item(i+1+'.',s))}
     if(r.notes){sec('Notas');item('',r.notes)}
-    y+=40;if(draw){x.fillStyle='#8a7e70';x.font=`600 28px ${B}`;x.fillText('Del recetario de la familia',P,y+30)}y+=30+P;
+    y+=40;if(draw){x.fillStyle='#5b6270';x.font=`600 28px ${B}`;x.fillText('Del recetario de la familia',P,y+30)}y+=30+P;
     return y};
-  const h=Math.min(lay(false),12000);c.width=W;c.height=h;x.fillStyle='#fffdf8';x.fillRect(0,0,W,h);
-  x.strokeStyle='#d5e3f1';x.lineWidth=2;for(let yy=0;yy<h;yy+=LH){x.beginPath();x.moveTo(0,yy+.5);x.lineTo(W,yy+.5);x.stroke()}
-  x.strokeStyle='#e8a2a0';x.lineWidth=3;x.beginPath();x.moveTo(52,0);x.lineTo(52,h);x.stroke();
+  const h=Math.min(lay(false),12000);c.width=W;c.height=h;x.fillStyle='#ffffff';x.fillRect(0,0,W,h);
+  x.strokeStyle='#d6e2f3';x.lineWidth=2;for(let yy=0;yy<h;yy+=LH){x.beginPath();x.moveTo(0,yy+.5);x.lineTo(W,yy+.5);x.stroke()}
+  x.strokeStyle='#ef9a9a';x.lineWidth=3;x.beginPath();x.moveTo(52,0);x.lineTo(52,h);x.stroke();
   lay(true);
   return await new Promise(res=>c.toBlob(res,'image/jpeg',.9));
 }
@@ -404,21 +461,39 @@ function recipeText(r){const L=[`*${r.title}*`];const info=[r.category,r.time,r.
   if(r.kind==='foto'&&r.transcription)L.push('',r.transcription);
   if(r.notes)L.push('','*Notas*',r.notes);return L.join('\n')}
 const slug=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'receta';
-async function prepareShare(r){S.share=null;S.shareFor=r.id;try{let files=[];
+async function prepareShare(r){S.share=null;S.shareRec=null;S.shareFor=r.id;try{let files=[];
   if(r.kind==='foto'){let i=0;for(const p of r.photos||[]){const im=await get('images',p);if(im)files.push(new File([im.full],`${slug(r.title)}-${++i}.jpg`,{type:'image/jpeg'}))}}
   else{const b=await renderCard(r);if(b)files.push(new File([b],`${slug(r.title)}.jpg`,{type:'image/jpeg'}))}
-  if(S.shareFor===r.id)S.share=files}catch(e){S.share=[]}}
-async function doShare(r){
-  const files=S.shareFor===r.id&&S.share?S.share:null;
-  if(files&&files.length&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:r.title,text:r.title});return}catch(e){if(e&&e.name==='AbortError')return}}
-  const wa='https://wa.me/?text='+encodeURIComponent(recipeText(r)+(r.kind==='foto'?'\n\n(La receta original está en foto: mandala desde "Guardar foto")':''));
-  S._dl=files||[];
+  if(S.shareFor===r.id)S.share=files}catch(e){if(S.shareFor===r.id)S.share=[]}
+  try{const f=await recipeFile(r);if(S.shareFor===r.id)S.shareRec=f}catch(e){}}
+async function recipeFile(r){const images={};for(const id of recipeImgs(r)){const im=await get('images',id);if(im)images[id]=await b64(im.full)}
+  const rec={};for(const k in r)if(k!=='id'&&k!=='fav')rec[k]=r[k];
+  const data={app:'mi-recetario-receta',version:1,nota:'Para agregar esta receta abrila con la app Recetas de familia: '+location.origin+location.pathname,recipe:rec,images};
+  return new File([JSON.stringify(data)],`receta-${slug(r.title)}.txt`,{type:'text/plain'})}
+function doShare(r){const foto=r.kind==='foto';const wa='https://wa.me/?text='+encodeURIComponent(recipeText(r));
   openSheet(`<h3>Compartir “${esc(r.title)}”</h3>
-   <p class="hint">${files?'Tu navegador no deja mandar archivos directo. Podés mandar la receta como texto o guardar '+(r.kind==='foto'?'las fotos':'la imagen')+' y adjuntarl'+(r.kind==='foto'?'as':'a')+' en WhatsApp.':'Preparando la imagen…'}</p>
-   <a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">${I.share}Mandar como texto por WhatsApp</a>
-   ${files&&files.length?`<button class="btn" data-act="dlshare">${r.kind==='foto'?'Guardar fotos':'Guardar imagen'}</button>`:''}
-   <button class="btn" data-act="copytext">Copiar el texto</button>`);
-}
+   <button class="choice" data-act="sharerec"><span class="ico">${I.book}</span><span><b>Enviar a otro recetario</b><span>Llega completa, con fotos y todo. La otra persona la agrega a su app sin cargar nada.</span></span></button>
+   <button class="choice" data-act="shareimg"><span class="ico">${I.share}</span><span><b>${foto?'Mandar la foto':'Mandar como imagen'}</b><span>Para cualquiera: la ve en WhatsApp aunque no tenga la app.</span></span></button>
+   <a class="choice" href="${esc(wa)}" target="_blank" rel="noopener"><span class="ico">${I.text}</span><span><b>Mandar como texto</b><span>Se abre WhatsApp con la receta escrita.</span></span></a>`)}
+async function shareFiles(files,title,fallback){
+  if(!files){toast('Preparando… probá de nuevo en un segundo');return}
+  if(!files.length){toast('No se pudo preparar el archivo');return}
+  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title});closeSheet();return}catch(e){if(e&&e.name==='AbortError')return}}
+  files.forEach((f,i)=>setTimeout(()=>download(f,f.name),i*400));closeSheet();toast(fallback)}
+const tryJSON=t=>{try{return JSON.parse(t)}catch(e){return null}};
+async function importShared(data){const rec=data.recipe||{};busy('Agregando la receta a tu recetario…');const map={};const ids=Object.keys(data.images||{});let n=0;
+  for(const old of ids){try{const full=unb64(data.images[old]);const thumb=await compress(full,420,.75);const nid=uid();await put('images',{full,thumb},nid);map[old]=nid}catch(e){}progress(++n/(ids.length||1))}
+  const fix=id=>(id&&map[id])||null;
+  const r=newDraft(rec);delete r._new;delete r._removed;r.id=uid();r.fav=false;r.cover=fix(rec.cover);r.photos=(rec.photos||[]).map(fix).filter(Boolean);r.comments=(rec.comments||[]).map(c=>({...c,id:uid(),img:fix(c.img)}));r.created=r.updated=Date.now();
+  if(r.category&&!S.cats.includes(r.category)){S.cats.push(r.category);await put('meta',S.cats,'cats')}
+  await put('recipes',r);S.recipes.push(r);askPersist();closeSheet();toast('Receta agregada a tu recetario');go('receta-'+r.id)}
+function pasteSheet(target){S._pasteTarget=target||null;openSheet(`<h3>${target?'Pegar el texto de la foto':'Pegar texto'}</h3>
+   <p class="hint" style="margin:0">Abrí la foto con <b>Google Lens</b> (Android) o con <b>Fotos</b> del iPhone, tocá el ícono de texto, seleccioná todo y copialo. Después pegalo acá.</p>
+   <textarea class="in" id="pasteIn" style="min-height:200px" placeholder="Pegá el texto de la receta acá"></textarea>
+   <div class="actions"><button class="btn" data-act="clipread">${I.paste}Pegar del portapapeles</button><button class="btn pri" data-act="pasteok">${target?'Guardar el texto':'Separar la receta'}</button></div>`)}
+let wl=null;
+async function keepAwake(on){try{if(on&&!wl&&'wakeLock' in navigator&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){const w=wl;wl=null;await w.release()}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.awakeWanted)keepAwake(true)});
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 
 /* ---------- Visor ---------- */
@@ -492,8 +567,8 @@ async function renderSettings(){
     <p class="hint" style="margin:0">${S.lastBackup?'Último respaldo: '+fmtDate(S.lastBackup)+'.':'Todavía no hiciste ningún respaldo.'} ${esc(est)}</p>
     <div class="actions" id="bk">${S.backup?`<button class="btn pri" data-act="bkshare">${I.share}Enviar a Drive, WhatsApp…</button><button class="btn" data-act="bksave">Guardar archivo</button>`:`<button class="btn pri" data-act="bkmake">Preparar respaldo</button>`}<button class="btn" data-act="bkload">Restaurar desde un respaldo</button></div></section>
   <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Instalar en el celular</h3>
-    ${standalone?'<p style="margin:0">Ya está instalada. ¡Listo!</p>':S.installEvt?`<button class="btn pri" data-act="install">Instalar Mi recetario</button>`:ios?'<p style="margin:0">En iPhone: abrila en Safari, tocá el botón <b>Compartir</b> y elegí <b>Agregar a inicio</b>. Así queda con su ícono de cuaderno y iPhone no borra tus recetas.</p>':'<p style="margin:0">En Android: abrí el menú de Chrome (⋮) y elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p>'}
-  </section></div>`;
+    ${standalone?'<p style="margin:0">Ya está instalada. ¡Listo!</p>':S.installEvt?`<button class="btn pri" data-act="install">Instalar Recetas de familia</button>`:ios?'<p style="margin:0">En iPhone: abrila en Safari, tocá el botón <b>Compartir</b> y elegí <b>Agregar a inicio</b>. Así queda con su ícono de cuaderno y iPhone no borra tus recetas.</p>':'<p style="margin:0">En Android: abrí el menú de Chrome (⋮) y elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p>'}
+  </section><p class="ver">Recetas de familia · versión 2</p></div>`;
 }
 const b64=blob=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(blob)});
 function unb64(d){const [h,b]=d.split(',');const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})}
@@ -502,7 +577,7 @@ async function makeBackup(){busy('Juntando recetas y fotos…');const images={};
   const name=`recetario-respaldo-${new Date().toISOString().slice(0,10)}.json`;S.backup=new File([JSON.stringify(data)],name,{type:'application/json'});closeSheet();renderSettings();toast('Respaldo listo: elegí dónde guardarlo')}
 async function markBackup(){S.lastBackup=Date.now();await put('meta',S.lastBackup,'lastBackup')}
 async function restore(file){let data;try{data=JSON.parse(await file.text())}catch(e){toast('Ese archivo no es un respaldo válido');return}
-  if(!data||data.app!=='mi-recetario'||!Array.isArray(data.recipes)){toast('Ese archivo no es un respaldo de Mi recetario');return}
+  if(!data||data.app!=='mi-recetario'||!Array.isArray(data.recipes)){toast('Ese archivo no es un respaldo de Recetas de familia');return}
   if(!await confirmBox('Restaurar respaldo',`Se van a agregar ${data.recipes.length} recetas. Las que ya tengas con el mismo nombre interno se reemplazan.`,'Restaurar'))return;
   busy('Restaurando…');const ids=Object.keys(data.images||{});let n=0;
   for(const id of ids){try{const full=unb64(data.images[id]);const thumb=await compress(full,420,.75);await put('images',{full,thumb},id)}catch(e){}progress(++n/(ids.length+1))}
@@ -516,11 +591,13 @@ async function importFile(file){
   const name=file.name.toLowerCase();let text='',cover=null;
   busy('Leyendo '+file.name+'…');
   try{
-    if(file.type.startsWith('image/')){cover=await saveImage(file,'normal');text=await ocr([file])}
+    if(file.type.startsWith('image/')){closeSheet();const crop=await cropFlow(file);if(!crop)return;busy('Leyendo la foto…');cover=await saveImage(file,'normal');text=await ocr([crop])}
     else if(name.endsWith('.pdf'))text=await pdfText(file);
     else if(name.endsWith('.docx'))text=await docxText(file);
     else if(name.endsWith('.doc'))throw new Error('Los archivos .doc viejos no se pueden leer. Abrilo en Word o Google Docs y guardalo como .docx o PDF.');
-    else if(/\.(txt|md|text)$/.test(name)||file.type.startsWith('text/'))text=await file.text();
+    else if(/\.(txt|md|text|json|receta)$/.test(name)||file.type.startsWith('text/')||file.type==='application/json'){text=await file.text();const data=tryJSON(text);
+      if(data&&data.app==='mi-recetario-receta'){closeSheet();return importShared(data)}
+      if(data&&data.app==='mi-recetario'){closeSheet();return restore(file)}}
     else throw new Error('No reconozco ese tipo de archivo. Probá con PDF, Word (.docx), texto o una foto.');
   }catch(e){if(cover)await dropImage(cover);closeSheet();toast(e.message||'No se pudo leer el archivo');return}
   closeSheet();
@@ -544,7 +621,8 @@ document.addEventListener('click',async e=>{
   case'askOk':{const v=$('#askIn').value;const f=S._ask;S._ask=null;closeSheet();f&&f(v);break}
   case'askYes':{const f=S._ask;S._ask=null;closeSheet();f&&f(true);break}
   case'new':openSheet(`<h3>Nueva receta</h3>
-    <button class="choice" data-act="nimport"><span class="ico">${I.file}</span><span><b>Desde un archivo</b><span>PDF, Word, texto o foto. La paso a texto y separo ingredientes y pasos.</span></span></button>
+    <button class="choice" data-act="nimport"><span class="ico">${I.file}</span><span><b>Desde un archivo</b><span>PDF, Word, texto, una foto o una receta que te mandaron de otro recetario.</span></span></button>
+    <button class="choice" data-act="npaste"><span class="ico">${I.paste}</span><span><b>Pegar texto</b><span>Lo más preciso para fotos: copiá el texto con Google Lens o el iPhone y pegalo.</span></span></button>
     <button class="choice" data-act="nphoto"><span class="ico">${I.cam}</span><span><b>Guardar como foto</b><span>Para recetas de puño y letra: se guarda la imagen tal cual.</span></span></button>
     <button class="choice" data-act="nwrite"><span class="ico">${I.pen}</span><span><b>Escribirla</b><span>Completo título, ingredientes y pasos a mano.</span></span></button>`);break;
   case'nimport':closeSheet();$('#fImport').value='';$('#fImport').click();break;
@@ -561,11 +639,24 @@ document.addEventListener('click',async e=>{
   case'vnext':S.viewer.i=(S.viewer.i+1)%S.viewer.ids.length;S.viewer.z=1;showV();break;
   case'vzoom':S.viewer.z=S.viewer.z>=3?1:S.viewer.z+1;showV();break;
   case'share':if(r)doShare(r);break;
-  case'dlshare':(S._dl||[]).forEach((f,i)=>setTimeout(()=>download(f,f.name),i*400));toast('Listo. Ahora adjuntalo en WhatsApp.');break;
   case'copytext':try{await navigator.clipboard.writeText(recipeText(r));toast('Texto copiado: pegalo en WhatsApp')}catch(err){toast('No se pudo copiar')}break;
   case'fav':r.fav=!r.fav;await put('recipes',r);renderDetail(r.id);break;
   case'delete':if(await confirmBox('Borrar receta',`¿Borrar “${r.title}” con sus fotos y comentarios? No se puede deshacer.`,'Borrar')){for(const im of recipeImgs(r))await dropImage(im);await del('recipes',r.id);S.recipes=S.recipes.filter(x=>x.id!==r.id);toast('Receta borrada');go('')}break;
-  case'totext':{busy('Preparando la lectura de la letra…');try{const blobs=[];for(const p of r.photos){const im=await get('images',p);if(im)blobs.push(im.full)}const t=await ocr(blobs);closeSheet();r.transcription=t.trim();r.updated=Date.now();await put('recipes',r);renderDetail(r.id);toast(t.trim()?'Listo. La foto original sigue guardada.':'No pude leer la letra en la foto.')}catch(err){closeSheet();toast(err.message||'No se pudo leer la foto')}break}
+  case'totext':openSheet(`<h3>Pasar a texto</h3>
+    <button class="choice" data-act="ocrpaste"><span class="ico">${I.paste}</span><span><b>Pegar texto de Google Lens o del iPhone</b><span>Lo más preciso, sobre todo con letra a mano.</span></span></button>
+    <button class="choice" data-act="ocrauto"><span class="ico">${I.text}</span><span><b>Leer automáticamente</b><span>Funciona mejor con letra de imprenta. Antes podés recortar y enderezar la foto.</span></span></button>
+    <p class="hint" style="margin:0">La foto original no se toca.</p>`);break;
+  case'ocrpaste':pasteSheet(r.id);break;
+  case'ocrauto':{closeSheet();try{const n=(r.photos||[]).length;const blobs=[];for(let i=0;i<n;i++){const im=await get('images',r.photos[i]);if(!im)continue;const c=await cropFlow(im.full,n>1?`Hoja ${i+1} de ${n}`:'');if(!c)return;blobs.push(c)}
+    busy('Preparando la lectura…');const t=await ocr(blobs);closeSheet();r.transcription=t.trim();r.updated=Date.now();await put('recipes',r);renderDetail(r.id);toast(t.trim()?'Listo. Revisalo en Editar → Transcripción.':'No pude leer la letra. Probá con Google Lens.')}catch(err){closeSheet();toast(err.message||'No se pudo leer la foto')}break}
+  case'npaste':closeSheet();pasteSheet(null);break;
+  case'clipread':try{const t=await navigator.clipboard.readText();if(t)$('#pasteIn').value=t;else toast('El portapapeles está vacío')}catch(err){toast('Mantené apretado el cuadro y elegí Pegar')}break;
+  case'pasteok':{const t=$('#pasteIn').value.trim();if(!t){toast('Pegá el texto primero');break}const tg=S._pasteTarget;S._pasteTarget=null;closeSheet();
+    if(tg){const rr=byId(tg);if(rr){rr.transcription=t;rr.updated=Date.now();await put('recipes',rr);renderDetail(rr.id);toast('Texto guardado. La foto original sigue igual.')}}
+    else{const p=parseRecipe(t);S.draft=newDraft({...p,kind:'texto',_imported:true});go('borrador')}break}
+  case'shareimg':if(r)shareFiles(S.shareFor===r.id?S.share:null,r.title,'Lo guardé en Descargas: adjuntalo en WhatsApp.');break;
+  case'sharerec':if(r)shareFiles(S.shareFor===r.id&&S.shareRec?[S.shareRec]:null,r.title,'Guardé el archivo en Descargas: mandalo por WhatsApp como documento.');break;
+  case'awake':{S.awake=!S.awake;await put('meta',S.awake,'awake');S.awakeWanted=S.awake;await keepAwake(S.awake);el.setAttribute('aria-pressed',S.awake);el.textContent='☀ Pantalla '+(S.awake?'siempre encendida':'normal');toast(S.awake?'La pantalla no se apaga mientras mirás una receta':'La pantalla se apaga como siempre');break}
   case'cphoto':$('#fComment').value='';$('#fComment').click();break;
   case'rmcphoto':if(S.commentImg){await dropImage(S.commentImg);S.commentImg=null}$('#cprev').innerHTML='';break;
   case'addcomment':{const t=$('#ctext').value.trim();if(!t&&!S.commentImg){toast('Escribí algo o agregá una foto');break}r.comments=r.comments||[];r.comments.push({id:uid(),text:t,img:S.commentImg,date:Date.now()});S.commentImg=null;r.updated=Date.now();await put('recipes',r);askPersist();renderDetail(r.id);toast('Comentario guardado');break}
@@ -580,7 +671,7 @@ document.addEventListener('click',async e=>{
   case'catren':{const i=+el.dataset.i,old=S.cats[i];const n=await ask('Cambiar nombre','Nombre',old);if(n&&n.trim()&&n.trim()!==old){const nn=n.trim();S.cats[i]=nn;await put('meta',S.cats,'cats');for(const x of S.recipes)if(x.category===old){x.category=nn;await put('recipes',x)}if(S.tab===old)S.tab=nn}renderSettings();break}
   case'catdel':{const i=+el.dataset.i,c=S.cats[i];const n=S.recipes.filter(x=>x.category===c).length;if(!await confirmBox('Borrar categoría',`¿Borrar “${c}”? ${n?'Sus '+n+' recetas no se borran: quedan sin categoría.':''}`,'Borrar'))break;S.cats.splice(i,1);await put('meta',S.cats,'cats');for(const x of S.recipes)if(x.category===c){x.category='';await put('recipes',x)}if(S.tab===c)S.tab='all';renderSettings();break}
   case'bkmake':makeBackup();break;
-  case'bkshare':{const f=S.backup;if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Respaldo de Mi recetario'});await markBackup();renderSettings();toast('Respaldo enviado')}catch(err){if(!err||err.name!=='AbortError')toast('No se pudo compartir: usá “Guardar archivo”')}}else toast('Tu navegador no permite enviarlo directo: usá “Guardar archivo”');break}
+  case'bkshare':{let f=S.backup;if(navigator.canShare&&!navigator.canShare({files:[f]}))f=new File([f],f.name.replace(/\.json$/,'.txt'),{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Respaldo de Recetas de familia'});await markBackup();renderSettings();toast('Respaldo enviado')}catch(err){if(!err||err.name!=='AbortError')toast('No se pudo compartir: usá “Guardar archivo”')}}else toast('Tu navegador no permite enviarlo directo: usá “Guardar archivo”');break}
   case'bksave':download(S.backup,S.backup.name);await markBackup();renderSettings();toast('Archivo guardado en Descargas');break;
   case'bkload':$('#fBackup').value='';$('#fBackup').click();break;
   case'install':if(S.installEvt){S.installEvt.prompt();S.installEvt=null;renderSettings()}break;
@@ -595,6 +686,26 @@ $('#fComment').addEventListener('change',async e=>{const f=e.target.files[0];if(
 $('#fBackup').addEventListener('change',e=>{const f=e.target.files[0];if(f)restore(f)});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.installEvt=e});
 
+/* ---------- Versiones nuevas ---------- */
+let updShown=false,lastCheck=0;
+async function checkUpdate(){if(updShown||Date.now()-lastCheck<6e5)return;lastCheck=Date.now();try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(+v.version>APP_VERSION)showUpdate(v)}catch(e){}}
+function showUpdate(v){updShown=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');
+  d.innerHTML=`<span><b>Hay una versión nueva</b><br><span style="opacity:.85;font-size:14px">${esc(v.resumen||'Tocá Actualizar para tener las mejoras. Tus recetas no se tocan.')}</span></span><button class="btn" type="button">Actualizar</button>`;
+  d.querySelector('button').addEventListener('click',async()=>{d.querySelector('button').textContent='Actualizando…';try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}location.reload()});document.body.appendChild(d)}
+async function whatsNew(){const seen=await get('meta','seenVersion');await put('meta',APP_VERSION,'seenVersion');if(!seen||seen>=APP_VERSION)return;
+  openSheet(`<h3>¡Novedades!</h3><p style="margin:0">Se actualizó la app. Esto es lo nuevo:</p><ul class="news">${NOVEDADES.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p class="hint" style="margin:0">Tus recetas siguen todas en su lugar.</p><div class="actions"><button class="btn pri" data-act="close">¡Genial!</button></div>`)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+
+/* ---------- Recibir lo que te comparten (Android) ---------- */
+async function handleInbox(){let meta=null;const files=[];
+  try{const c=await caches.open('recetario-inbox');const m=await c.match('./inbox/meta');if(m){meta=await m.json();for(const k of meta.files||[]){const res=await c.match(k);if(res){const b=await res.blob();files.push(new File([b],decodeURIComponent(res.headers.get('x-name')||'archivo'),{type:res.headers.get('content-type')||b.type||''}))}await c.delete(k)}await c.delete('./inbox/meta')}}catch(e){}
+  history.replaceState(null,'',location.pathname);renderList();
+  if(!meta)return;
+  const imgs=files.filter(f=>f.type.startsWith('image/')),others=files.filter(f=>!f.type.startsWith('image/'));
+  if(others.length)return importFile(others[0]);
+  if(imgs.length){S.draft=newDraft({kind:'foto',title:meta.title||''});const ids=await addPhotos(imgs,'alta');S.draft.photos.push(...ids);go('borrador');return}
+  const t=[meta.title,meta.text].filter(Boolean).join('\n');if(t.trim()){S.draft=newDraft({...parseRecipe(t),kind:'texto',_imported:true});go('borrador')}}
+
 /* ---------- Navegación ---------- */
 async function route(){
   const h=decodeURIComponent(location.hash.slice(1));
@@ -603,7 +714,9 @@ async function route(){
   if(S.commentImg&&!h.startsWith('receta-')){await dropImage(S.commentImg);S.commentImg=null}
   const editing=h==='borrador'||h.startsWith('editar-');
   if(!editing&&S.draft)await discardDraft();
+  S.awakeWanted=false;keepAwake(false);
   scrollTo(0,0);
+  if(h==='recibida')return handleInbox();
   if(h.startsWith('receta-'))return renderDetail(h.slice(7));
   if(h.startsWith('editar-')){const r=byId(h.slice(7));if(!r)return go('');if(!S.draft||S.draft.id!==r.id)startEdit(r);return renderEdit()}
   if(h==='borrador')return S.draft?renderEdit():go('');
@@ -614,10 +727,11 @@ addEventListener('hashchange',route);
 
 (async()=>{
   await openDB();
-  try{S.recipes=await all('recipes')||[];S.cats=await get('meta','cats')||DEFAULT_CATS.slice();S.lastBackup=await get('meta','lastBackup')||0}catch(e){S.cats=DEFAULT_CATS.slice()}
+  try{S.recipes=await all('recipes')||[];S.cats=await get('meta','cats')||DEFAULT_CATS.slice();S.lastBackup=await get('meta','lastBackup')||0;S.awake=(await get('meta','awake'))!==false}catch(e){S.cats=DEFAULT_CATS.slice()}
   if(!idb)setTimeout(()=>toast('Este navegador no deja guardar datos: las recetas se pierden al cerrar.'),600);
   if(location.hash==='#borrador'||location.hash.startsWith('#editar-')&&!S.draft)history.replaceState(null,'',location.pathname);
   route();
+  if(location.hash!=='#recibida')setTimeout(()=>{whatsNew().catch(()=>{});checkUpdate()},800);
   if('serviceWorker' in navigator&&/^https:|localhost|127\.0\.0\.1/.test(location.href))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 }
