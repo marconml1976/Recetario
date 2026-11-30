@@ -219,6 +219,9 @@ a.choice{color:inherit;text-decoration:none}
 .man .body{padding:0 16px 14px}
 .man .body p{margin:0 0 8px}.man .body ul{margin:0 0 8px;padding-left:20px}.man .body li{margin:4px 0}
 .linkbtns{display:flex;flex-wrap:wrap;gap:8px}
+.reco{margin-top:10px;border:0;background:#fff;color:var(--cover);border-radius:99px;min-height:40px;padding:0 16px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.reco svg{width:18px;height:18px}
+.recocard{margin:18px 0 8px;background:var(--paper);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:5px solid var(--pen)}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 12px}.stack td:first-child{font-weight:700}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--soft);font-weight:600}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -254,10 +257,11 @@ const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_W='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const MAMMOTH='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-const APP_VERSION=4;
-const NOVEDADES=['Nuevo manual de uso: tocá el ícono ? arriba de todo.','Nueva tabla de equivalencias: reemplazos (harina leudante, manteca, miel, huevo y más), medidas en tazas y gramos y temperaturas del horno. La abrís con el ícono ⇄, también desde cada receta.'];
+const APP_VERSION=5;
+const NOVEDADES=['Nuevo botón ♥ Recomendar la app en la pantalla principal: mandale el link a quien quieras por WhatsApp en un toque.'];
 const APP_URL=location.origin+location.pathname.replace(/index\.html$/,'');
 const APP_SHORT=APP_URL.replace(/^https?:\/\//,'').replace(/\/$/,'');
+const APP_MSG=()=>`Te recomiendo *Recetas de familia*, un cuaderno de recetas gratis para el celular.\nGuardás recetas en texto o en foto (¡hasta las escritas a mano!), las encontrás rápido y las compartís por WhatsApp. No hace falta registrarse y funciona sin internet.\nInstalala acá: ${APP_URL}`;
 const INVITE=()=>`Guardá tus recetas gratis en *Recetas de familia*: ${APP_URL}`;
 const SUBS=[
  {k:'Harina leudante',c:'100 g',o:['100 g de harina 0000 + 1 cdita colmada (4 a 5 g) de polvo de hornear'],t:'Tamizá todo junto 2 o 3 veces para que el polvo quede bien repartido.'},
@@ -303,6 +307,7 @@ const MANUAL=[
  ['Comentarios y fotos',`<p>Abajo de cada receta podés anotar cómo te salió o cambios para la próxima, y sumar una foto del resultado. El buscador también encuentra lo que escribís en los comentarios.</p>`],
  ['Editar, marcar favorita o borrar',`<p>Dentro de la receta: <b>Editar</b> para cambiar cualquier dato, <b>Marcar favorita</b> para que aparezca en la pestaña ★, y <b>Borrar</b> (pide confirmación y no se puede deshacer).</p>`],
  ['Compartir una receta',`<p>En la receta tocá <b>Compartir</b>:</p><ul><li><b>Enviar a otro recetario:</b> llega completa, con fotos, lista para agregar a su app.</li><li><b>Mandar como imagen o foto:</b> para cualquiera, aunque no tenga la app.</li><li><b>Mandar como texto:</b> se abre WhatsApp con la receta escrita.</li></ul><p>Todas van con el link para que la otra persona se instale la app gratis.</p>`],
+ ['Recomendar la app',`<p>Tocá <b>♥ Recomendar la app</b> en la pantalla principal (debajo del nombre) y mandale el link a quien quieras por WhatsApp. También está en ⚙ <b>Ajustes</b>.</p>`],
  ['Recibir una receta de otro recetario',`<p>Te llega un archivo que se llama <b>Abrir con Recetas de familia…</b></p><ul><li><b>Android:</b> en WhatsApp mantené apretado el archivo → <b>Compartir</b> → <b>Recetas</b>. Si no aparece, descargalo y en la app andá a <b>Nueva receta → Desde un archivo</b>.</li><li><b>iPhone:</b> tocá el archivo → <b>Compartir</b> → <b>Guardar en Archivos</b>. Después, en la app: <b>Nueva receta → Desde un archivo</b>.</li></ul>`],
  ['Respaldo y celular nuevo',`<p>Como todo se guarda en tu celular, hacé un respaldo cada tanto: ⚙ <b>Ajustes → Preparar respaldo</b> y guardalo en Google Drive o mandátelo por WhatsApp. La app te avisa si pasó más de un mes.</p><p>En un celular nuevo instalá la app y usá <b>Restaurar desde un respaldo</b>: vuelven todas las recetas con fotos y comentarios.</p>`],
  ['Actualizaciones',`<p>Cuando haya una versión nueva aparece un aviso azul con el botón <b>Actualizar</b>. Tus recetas no se tocan.</p>`],
@@ -322,6 +327,7 @@ const I={
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v18M12 8h4"/></svg>',
   paste:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
   help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>',
   swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
   text:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M5 11h14M5 16h9"/></svg>'
@@ -449,13 +455,14 @@ function renderList(){
   const tabs=[{k:'all',l:'Todas',n:S.recipes.length},{k:'fav',l:'★ Favoritas',n:S.recipes.filter(r=>r.fav).length},...S.cats.map(c=>({k:c,l:c,n:S.recipes.filter(r=>r.category===c).length})),{k:'foto',l:'De puño y letra',n:S.recipes.filter(r=>r.kind==='foto').length}].filter(t=>t.k==='all'||t.n||t.k===S.tab||S.cats.includes(t.k));
   const list=filtered();
   const oldBackup=S.recipes.length>=3&&(!S.lastBackup||Date.now()-S.lastBackup>30*864e5);
-  app.innerHTML=`<header class="cover"><div class="wrap"><div style="flex:1"><h1 class="hand">Recetas de familia</h1><p>${S.recipes.length?S.recipes.length+(S.recipes.length===1?' receta guardada':' recetas guardadas'):'El cuaderno de recetas de la familia'}</p></div><div class="tools-top"><a class="ibtn" href="#equivalencias" aria-label="Tabla de equivalencias">${I.swap}</a><a class="ibtn" href="#manual" aria-label="Manual de uso">${I.help}</a><a class="ibtn" href="#ajustes" aria-label="Ajustes y respaldo">${I.gear}</a></div></div></header>
+  app.innerHTML=`<header class="cover"><div class="wrap"><div style="flex:1"><h1 class="hand">Recetas de familia</h1><p>${S.recipes.length?S.recipes.length+(S.recipes.length===1?' receta guardada':' recetas guardadas'):'El cuaderno de recetas de la familia'}</p><button class="reco" type="button" data-act="shareapp">${I.heart}Recomendar la app</button></div><div class="tools-top"><a class="ibtn" href="#equivalencias" aria-label="Tabla de equivalencias">${I.swap}</a><a class="ibtn" href="#manual" aria-label="Manual de uso">${I.help}</a><a class="ibtn" href="#ajustes" aria-label="Ajustes y respaldo">${I.gear}</a></div></div></header>
   <div class="wrap">
     <div class="tools"><label class="search">${I.search}<span class="sr">Buscar</span><input id="q" type="search" placeholder="Buscar por nombre, ingrediente, etiqueta…" value="${esc(S.q)}" autocomplete="off"></label>
     <div class="tabs" role="toolbar" aria-label="Categorías">${tabs.map(t=>`<button class="tab" type="button" data-act="tab" data-k="${esc(t.k)}" aria-pressed="${S.tab===t.k}">${esc(t.l)}<small>${t.n}</small></button>`).join('')}</div></div>
     ${oldBackup?`<div class="banner"><span>Hace más de un mes que no guardás un respaldo de tus recetas.</span><a class="btn" href="#ajustes">Hacer respaldo</a></div>`:''}
     <div class="row"><span>${list.length===S.recipes.length?'':list.length+(list.length===1?' encontrada':' encontradas')}</span><label><span class="sr">Ordenar</span><select id="sort"><option value="recent"${S.sort==='recent'?' selected':''}>Últimas modificadas</option><option value="az"${S.sort==='az'?' selected':''}>De la A a la Z</option></select></label></div>
     <div class="list" id="list">${list.map(card).join('')||empty()}</div>
+    ${S.recipes.length?`<div class="recocard"><span><b>¿Te gusta Recetas de familia?</b><br><span class="hint">Compartila con tu familia y amigos, es gratis.</span></span><button class="btn pri" type="button" data-act="shareapp">${I.heart}Compartir la app</button></div>`:''}
   </div>`;
   hydrate($('#list'));
   const q=$('#q');q.addEventListener('input',()=>{S.q=q.value;const l=filtered();$('#list').innerHTML=l.map(card).join('')||empty();hydrate($('#list'));$('.row span').textContent=l.length===S.recipes.length?'':l.length+(l.length===1?' encontrada':' encontradas')});
@@ -648,7 +655,7 @@ async function renderSettings(){
   <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Instalar en el celular</h3>
     ${standalone?'<p style="margin:0">Ya está instalada. ¡Listo!</p>':S.installEvt?`<button class="btn pri" data-act="install">Instalar Recetas de familia</button>`:ios?'<p style="margin:0">En iPhone: abrila en Safari, tocá el botón <b>Compartir</b> y elegí <b>Agregar a inicio</b>. Así queda con su ícono de cuaderno y iPhone no borra tus recetas.</p>':'<p style="margin:0">En Android: abrí el menú de Chrome (⋮) y elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p>'}
   </section>
-  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a></div></section><p class="ver">Recetas de familia · versión 4</p></div>`;
+  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a><button class="btn pri" type="button" data-act="shareapp">${I.heart}Recomendar la app</button></div></section><p class="ver">Recetas de familia · versión 5</p></div>`;
 }
 const b64=blob=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(blob)});
 function unb64(d){const [h,b]=d.split(',');const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})}
@@ -754,6 +761,11 @@ document.addEventListener('click',async e=>{
   case'bkshare':{let f=S.backup;if(navigator.canShare&&!navigator.canShare({files:[f]}))f=new File([f],f.name.replace(/\.json$/,'.txt'),{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Respaldo de Recetas de familia'});await markBackup();renderSettings();toast('Respaldo enviado')}catch(err){if(!err||err.name!=='AbortError')toast('No se pudo compartir: usá “Guardar archivo”')}}else toast('Tu navegador no permite enviarlo directo: usá “Guardar archivo”');break}
   case'bksave':download(S.backup,S.backup.name);await markBackup();renderSettings();toast('Archivo guardado en Descargas');break;
   case'bkload':$('#fBackup').value='';$('#fBackup').click();break;
+  case'shareapp':{const text=APP_MSG();
+    if(navigator.share&&(!navigator.canShare||navigator.canShare({text}))){try{await navigator.share({title:'Recetas de familia',text});break}catch(err){if(err&&err.name==='AbortError')break}}
+    openSheet(`<h3>Recomendar la app</h3><p class="hint" style="margin:0">Mandale este mensaje a quien quieras:</p><p class="notes" style="margin:0;background:var(--chip);border-radius:12px;padding:12px">${esc(text.replace(/\*/g,''))}</p>
+      <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${I.share}Mandar por WhatsApp</a><button class="btn" type="button" data-act="copyapp">Copiar el link</button>`);break}
+  case'copyapp':try{await navigator.clipboard.writeText(APP_URL);toast('Link copiado')}catch(err){toast(APP_URL)}break;
   case'jump':{const t=document.getElementById(el.dataset.id);if(t){const y=t.getBoundingClientRect().top+scrollY-140;scrollTo({top:y,behavior:'smooth'})}break}
   case'install':if(S.installEvt){S.installEvt.prompt();S.installEvt=null;renderSettings()}break;
   }
