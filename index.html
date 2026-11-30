@@ -195,6 +195,31 @@ a.choice{color:inherit;text-decoration:none}
 .upd .btn{background:#fff;border-color:#fff;color:var(--pen)}
 .news{margin:0;padding-left:20px;display:grid;gap:6px}
 .ver{color:var(--soft);font-size:13px;text-align:center;margin:8px 0 24px}
+/* Manual y equivalencias */
+.cover .tools-top{display:flex;gap:2px}
+.bar .right{display:flex}
+.sec{font:700 32px/1.1 Caveat,cursive;color:var(--pen);margin:22px 0 4px}
+.eqlist{display:grid;gap:10px}
+.eq{background:var(--paper);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);border-left:5px solid var(--cover)}
+.eq h3{margin:0;font-size:17px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.eq h3 small{font-weight:600;color:var(--soft);font-size:14px}
+.eq ul{margin:6px 0 0;padding-left:20px}
+.eq li{margin:2px 0}
+.eq .lbl{font-size:13px;color:var(--pen);font-weight:800;margin-top:6px}
+.eq .tip{margin:6px 0 0;color:var(--soft);font-size:14px}
+.tbl{width:100%;border-collapse:collapse;background:var(--paper);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);font-size:15px}
+.tbl th{background:var(--pen);color:#fff;text-align:left;padding:10px 12px;font-weight:700}
+.tbl td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.tbl td.n{white-space:nowrap}
+.man details{background:var(--paper);border-radius:12px;box-shadow:var(--shadow);margin:0 0 10px;overflow:hidden}
+.man summary{cursor:pointer;padding:14px 16px;font-weight:800;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:52px}
+.man summary::-webkit-details-marker{display:none}
+.man summary::after{content:"+";color:var(--cover);font-size:22px;font-weight:700}
+.man details[open] summary::after{content:"−"}
+.man .body{padding:0 16px 14px}
+.man .body p{margin:0 0 8px}.man .body ul{margin:0 0 8px;padding-left:20px}.man .body li{margin:4px 0}
+.linkbtns{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 12px}.stack td:first-child{font-weight:700}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--soft);font-weight:600}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -229,11 +254,60 @@ const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_W='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const MAMMOTH='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-const APP_VERSION=3;
-const NOVEDADES=['Cada receta que compartís lleva el link para que la otra persona se instale la app gratis.','Las recetas enviadas a otro recetario llegan con un mensaje que explica cómo abrirlas.'];
+const APP_VERSION=4;
+const NOVEDADES=['Nuevo manual de uso: tocá el ícono ? arriba de todo.','Nueva tabla de equivalencias: reemplazos (harina leudante, manteca, miel, huevo y más), medidas en tazas y gramos y temperaturas del horno. La abrís con el ícono ⇄, también desde cada receta.'];
 const APP_URL=location.origin+location.pathname.replace(/index\.html$/,'');
 const APP_SHORT=APP_URL.replace(/^https?:\/\//,'').replace(/\/$/,'');
 const INVITE=()=>`Guardá tus recetas gratis en *Recetas de familia*: ${APP_URL}`;
+const SUBS=[
+ {k:'Harina leudante',c:'100 g',o:['100 g de harina 0000 + 1 cdita colmada (4 a 5 g) de polvo de hornear'],t:'Tamizá todo junto 2 o 3 veces para que el polvo quede bien repartido.'},
+ {k:'Manteca',c:'100 g',o:['75 a 80 g de aceite neutro (unos 85 a 90 ml)','100 g de margarina'],t:'Con aceite funciona bien en tortas, budines y muffins. No sirve para masas hojaldradas, masa sablée ni cremas donde la manteca se bate con azúcar.'},
+ {k:'Polvo de hornear',c:'1 cdita',a:'leudante royal',o:['¼ cdita de bicarbonato + ½ cdita de crémor tártaro','¼ cdita de bicarbonato + ½ cdita de jugo de limón o vinagre (sumalo a los líquidos)'],t:'El bicarbonato es 3 a 4 veces más fuerte: nunca lo cambies 1 a 1.'},
+ {k:'Bicarbonato de sodio',c:'¼ cdita',o:['1 cdita de polvo de hornear'],t:'Si la receta usaba bicarbonato porque lleva algo ácido (yogur, limón, miel), con polvo de hornear el sabor puede quedar un poco más ácido.'},
+ {k:'Azúcar',c:'100 g',a:'miel',o:['70 a 85 g de miel'],t:'Por cada 100 g de miel restá 20 a 30 ml de líquido, bajá el horno 10 a 15 °C y, si la receta no tiene otro leudante ácido, sumá una pizca de bicarbonato. Se dora más rápido.'},
+ {k:'Miel',c:'100 g',o:['110 a 125 g de azúcar + 20 a 30 ml de líquido extra'],t:'Queda menos húmedo y con otro sabor.'},
+ {k:'Harina común (000 / 0000)',c:'100 g',a:'integral',o:['100 g de harina integral, mejor reemplazando solo entre la mitad y dos tercios'],t:'La integral absorbe más: sumá 1 a 2 cdas de líquido por cada 100 g y dejá reposar la masa 10 a 15 min. Con 100 % integral queda más denso.'},
+ {k:'Huevo',c:'1 unidad',a:'vegano sin huevo',o:['1 cda de semillas de lino molidas + 3 cdas de agua (reposar 10 min)','60 g de puré de banana o compota de manzana (en tortas y budines)','3 cdas de aquafaba (el líquido de los garbanzos en lata)'],t:'Funciona en recetas con 1 o 2 huevos. En recetas donde el huevo es protagonista (flan, merengue, soufflé) no hay buen reemplazo.'},
+ {k:'Leche',c:'1 taza (250 ml)',a:'leche en polvo',o:['250 ml de agua + 3 a 4 cdas (25 a 30 g) de leche en polvo','250 ml de leche vegetal (avena, almendras, soja)'],t:''},
+ {k:'Suero de manteca (buttermilk)',c:'1 taza',a:'leche cortada',o:['1 taza de leche + 1 cda de jugo de limón o vinagre, reposar 5 a 10 min','¾ taza de yogur natural + ¼ taza de leche'],t:''},
+ {k:'Crema de leche (para cocinar)',c:'200 ml',o:['150 ml de leche + 50 g de manteca derretida'],t:'Sirve para salsas y rellenos. No se puede batir como crema chantilly.'},
+ {k:'Yogur natural',c:'1 taza',o:['1 taza de crema agria o queso crema aligerado con un poco de leche'],t:''},
+ {k:'Maicena (para espesar)',c:'1 cda',a:'fécula de maíz almidón',o:['2 cdas de harina común'],t:'Con harina cociná un par de minutos más para que no quede gusto a harina cruda.'},
+ {k:'Levadura fresca',c:'25 g',a:'seca instantánea',o:['8 a 10 g de levadura seca'],t:'La seca instantánea se mezcla directo con la harina. Si es seca común, hidratala antes en agua tibia con una pizca de azúcar.'},
+ {k:'Chocolate amargo',c:'30 g',a:'cacao',o:['3 cdas (18 a 20 g) de cacao amargo + 1 cda (12 a 15 g) de manteca o aceite'],t:''},
+ {k:'Azúcar impalpable',c:'1 taza',a:'glas',o:['1 taza de azúcar común + 1 cdita de maicena, procesadas o licuadas hasta que quede polvo'],t:''},
+ {k:'Azúcar rubia',c:'100 g',a:'mascabo morena',o:['100 g de azúcar común + 1 cda de miel'],t:''},
+ {k:'Pan rallado',c:'1 taza',o:['1 taza de galletitas de agua o copos de maíz sin azúcar molidos','¾ taza de avena instantánea'],t:''},
+ {k:'Vino blanco (en salsas)',c:'1 taza',o:['1 taza de caldo + 1 cda de jugo de limón o vinagre'],t:''},
+ {k:'Hierbas frescas',c:'1 cda',a:'secas perejil orégano albahaca',o:['1 cdita de hierbas secas'],t:''},
+ {k:'Ajo',c:'1 diente',o:['¼ cdita de ajo en polvo'],t:''}
+];
+const MEDIDAS=[
+ ['Harina 000 / 0000','120 a 130 g','8 a 10 g'],['Azúcar común','190 a 200 g','12 a 15 g'],['Azúcar impalpable','120 a 130 g','8 a 10 g'],
+ ['Cacao amargo','90 a 100 g','6 a 8 g'],['Maicena','120 a 130 g','8 a 10 g'],['Manteca','220 a 225 g','14 a 15 g'],
+ ['Aceite','210 a 220 g','13 a 14 g'],['Leche o agua','240 a 250 ml','15 ml'],['Miel','330 a 340 g','20 a 21 g'],
+ ['Arroz','190 a 200 g','12 a 13 g'],['Avena','80 a 90 g','5 a 6 g'],['Coco rallado','80 a 90 g','5 a 6 g']
+];
+const MEDIDAS2=[['1 cucharada (cda)','15 ml'],['1 cucharadita (cdita)','5 ml'],['1 pocillo de café','unos 100 ml'],['1 vaso','200 a 250 ml'],['1 huevo grande sin cáscara','50 a 60 g (clara 30 a 35 g, yema 18 a 20 g)'],['1 cdita de polvo de hornear','4 a 5 g'],['1 cdita de sal fina','5 a 6 g'],['1 sobre de levadura seca','7 a 10 g, según la marca']];
+const HORNO=[['Muy suave','120 a 140 °C','Merengues, secar'],['Suave','150 a 160 °C','Budines grandes, cheesecake'],['Moderado','170 a 180 °C','Tortas, bizcochuelos, galletitas'],['Fuerte','200 a 220 °C','Tartas, empanadas, pan'],['Muy fuerte','230 a 250 °C','Pizza, gratinar']];
+
+/* Manual de uso: textos fijos */
+const MANUAL=[
+ ['¿Qué es Recetas de familia?',`<p>Es tu cuaderno de recetas en el celular. Es <b>gratis</b>, no hace falta registrarse y funciona <b>sin internet</b>.</p><p>Las recetas, fotos y comentarios se guardan <b>solo en tu celular</b>: nadie más las ve, salvo que vos las compartas.</p>`],
+ ['Instalarla en el celular',`<ul><li><b>Android (Chrome):</b> abrí el link de la app → menú ⋮ → <b>Instalar app</b>.</li><li><b>iPhone (Safari):</b> abrí el link → botón <b>Compartir</b> → <b>Agregar a inicio</b>. En iPhone usala siempre desde el ícono: así no se borran tus recetas.</li></ul>`],
+ ['Agregar una receta',`<p>Tocá <b>Nueva receta</b> (abajo a la derecha) y elegí:</p><ul><li><b>Desde un archivo:</b> PDF, Word, texto o una foto. La app la lee y separa título, ingredientes y pasos. También sirve para cargar una receta que te mandaron de otro recetario.</li><li><b>Pegar texto:</b> pegás una receta copiada de WhatsApp, de una web o de Google Lens.</li><li><b>Guardar como foto:</b> para recetas escritas a mano. La foto se guarda tal cual.</li><li><b>Escribirla:</b> completás vos los campos.</li></ul><p>Siempre podés revisar y corregir antes de tocar <b>Guardar receta</b>.</p>`],
+ ['Recetas de puño y letra',`<p>Con <b>Guardar como foto</b> la imagen queda en buena calidad, sin tocarse. Podés agregar varias hojas y ordenarlas con las flechas ‹ ›.</p><p>Completá <b>Palabras para encontrarla</b> (por ejemplo: manzana, canela) para que el buscador la encuentre. Al abrirla, tocá la foto para verla en grande y usá ＋ para acercar.</p>`],
+ ['Pasar una foto a texto',`<p>En una receta en foto tocá <b>Pasar a texto</b>. Hay dos formas:</p><ul><li><b>Pegar texto (lo más preciso, sobre todo con letra a mano):</b><br>Android: abrí la foto en Google Fotos → <b>Lens</b> → <b>Texto</b> → <b>Seleccionar todo</b> → <b>Copiar</b>.<br>iPhone: abrí la foto en Fotos → tocá el ícono de texto → <b>Seleccionar todo</b> → <b>Copiar</b>.<br>Después volvé a la app y tocá <b>Pegar del portapapeles</b>.</li><li><b>Leer automáticamente:</b> anda mejor con letra de imprenta. Antes podés recortar, girar y enderezar la foto. La primera vez necesita internet.</li></ul><p>La foto original nunca se borra.</p>`],
+ ['Buscar y organizar',`<ul><li>El <b>buscador</b> encuentra por nombre, ingrediente, etiqueta o comentario. Escribí "zapallo" y aparecen todas las que lo llevan.</li><li>Las <b>pestañas</b> filtran por categoría, favoritas o recetas de puño y letra.</li><li>Las <b>etiquetas</b> (por ejemplo: rápida, de mamá) se escriben separadas por coma al editar.</li><li>Para crear, renombrar o borrar categorías: ⚙ <b>Ajustes</b>.</li></ul>`],
+ ['Mientras cocinás',`<ul><li>Tocá cada ingrediente para tacharlo a medida que lo usás.</li><li>La <b>pantalla queda encendida</b> mientras mirás una receta. Lo apagás con el botón ☀.</li><li>Si te falta algo, abrí las <b>Equivalencias</b> (ícono ⇄ arriba de la receta) para ver con qué reemplazarlo.</li></ul>`],
+ ['Comentarios y fotos',`<p>Abajo de cada receta podés anotar cómo te salió o cambios para la próxima, y sumar una foto del resultado. El buscador también encuentra lo que escribís en los comentarios.</p>`],
+ ['Editar, marcar favorita o borrar',`<p>Dentro de la receta: <b>Editar</b> para cambiar cualquier dato, <b>Marcar favorita</b> para que aparezca en la pestaña ★, y <b>Borrar</b> (pide confirmación y no se puede deshacer).</p>`],
+ ['Compartir una receta',`<p>En la receta tocá <b>Compartir</b>:</p><ul><li><b>Enviar a otro recetario:</b> llega completa, con fotos, lista para agregar a su app.</li><li><b>Mandar como imagen o foto:</b> para cualquiera, aunque no tenga la app.</li><li><b>Mandar como texto:</b> se abre WhatsApp con la receta escrita.</li></ul><p>Todas van con el link para que la otra persona se instale la app gratis.</p>`],
+ ['Recibir una receta de otro recetario',`<p>Te llega un archivo que se llama <b>Abrir con Recetas de familia…</b></p><ul><li><b>Android:</b> en WhatsApp mantené apretado el archivo → <b>Compartir</b> → <b>Recetas</b>. Si no aparece, descargalo y en la app andá a <b>Nueva receta → Desde un archivo</b>.</li><li><b>iPhone:</b> tocá el archivo → <b>Compartir</b> → <b>Guardar en Archivos</b>. Después, en la app: <b>Nueva receta → Desde un archivo</b>.</li></ul>`],
+ ['Respaldo y celular nuevo',`<p>Como todo se guarda en tu celular, hacé un respaldo cada tanto: ⚙ <b>Ajustes → Preparar respaldo</b> y guardalo en Google Drive o mandátelo por WhatsApp. La app te avisa si pasó más de un mes.</p><p>En un celular nuevo instalá la app y usá <b>Restaurar desde un respaldo</b>: vuelven todas las recetas con fotos y comentarios.</p>`],
+ ['Actualizaciones',`<p>Cuando haya una versión nueva aparece un aviso azul con el botón <b>Actualizar</b>. Tus recetas no se tocan.</p>`],
+ ['Preguntas frecuentes',`<p><b>¿Cuesta algo?</b> No, es gratis.</p><p><b>¿Necesito internet?</b> No para usarla. Solo para instalarla, actualizarla y leer archivos o fotos la primera vez.</p><p><b>¿Qué pasa si la desinstalo?</b> Se pueden borrar las recetas. Hacé un respaldo antes.</p><p><b>¿Otras personas ven mis recetas?</b> No, solo las que vos compartas.</p><p><b>La lectura automática de la foto salió mal.</b> Usá Pegar texto con Google Lens o el iPhone, o guardala como foto.</p>`]
+];
 const DEFAULT_CATS=['Dulces','Saladas','Panes y masas','Bebidas','Salsas y aderezos'];
 const I={
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
@@ -248,6 +322,8 @@ const I={
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v18M12 8h4"/></svg>',
   paste:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>',
+  help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>',
+  swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
   text:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M5 11h14M5 16h9"/></svg>'
 };
 
@@ -373,7 +449,7 @@ function renderList(){
   const tabs=[{k:'all',l:'Todas',n:S.recipes.length},{k:'fav',l:'★ Favoritas',n:S.recipes.filter(r=>r.fav).length},...S.cats.map(c=>({k:c,l:c,n:S.recipes.filter(r=>r.category===c).length})),{k:'foto',l:'De puño y letra',n:S.recipes.filter(r=>r.kind==='foto').length}].filter(t=>t.k==='all'||t.n||t.k===S.tab||S.cats.includes(t.k));
   const list=filtered();
   const oldBackup=S.recipes.length>=3&&(!S.lastBackup||Date.now()-S.lastBackup>30*864e5);
-  app.innerHTML=`<header class="cover"><div class="wrap"><div style="flex:1"><h1 class="hand">Recetas de familia</h1><p>${S.recipes.length?S.recipes.length+(S.recipes.length===1?' receta guardada':' recetas guardadas'):'El cuaderno de recetas de la familia'}</p></div><a class="ibtn" href="#ajustes" aria-label="Ajustes y respaldo">${I.gear}</a></div></header>
+  app.innerHTML=`<header class="cover"><div class="wrap"><div style="flex:1"><h1 class="hand">Recetas de familia</h1><p>${S.recipes.length?S.recipes.length+(S.recipes.length===1?' receta guardada':' recetas guardadas'):'El cuaderno de recetas de la familia'}</p></div><div class="tools-top"><a class="ibtn" href="#equivalencias" aria-label="Tabla de equivalencias">${I.swap}</a><a class="ibtn" href="#manual" aria-label="Manual de uso">${I.help}</a><a class="ibtn" href="#ajustes" aria-label="Ajustes y respaldo">${I.gear}</a></div></div></header>
   <div class="wrap">
     <div class="tools"><label class="search">${I.search}<span class="sr">Buscar</span><input id="q" type="search" placeholder="Buscar por nombre, ingrediente, etiqueta…" value="${esc(S.q)}" autocomplete="off"></label>
     <div class="tabs" role="toolbar" aria-label="Categorías">${tabs.map(t=>`<button class="tab" type="button" data-act="tab" data-k="${esc(t.k)}" aria-pressed="${S.tab===t.k}">${esc(t.l)}<small>${t.n}</small></button>`).join('')}</div></div>
@@ -386,17 +462,17 @@ function renderList(){
   $('#sort').addEventListener('change',e=>{S.sort=e.target.value;renderList()});
 }
 function card(r){const img=r.cover||(r.photos||[])[0];return`<a class="card" href="#receta-${esc(r.id)}"><div class="thumb">${img?`<img data-img="${esc(img)}" alt="">`:`<span class="ph">${esc((r.title||'?').trim().charAt(0).toUpperCase())}</span>`}</div><div><h3>${esc(r.title)}</h3><div class="meta">${r.category?`<span>${esc(r.category)}</span>`:''}${r.kind==='foto'?'<span class="badge">✍ De puño y letra</span>':''}${(r.tags||[]).slice(0,3).map(t=>`<span>#${esc(t)}</span>`).join('')}</div>${hitLine(r)}</div>${r.fav?'<span class="star" aria-label="Favorita">★</span>':''}</a>`}
-function empty(){if(!S.recipes.length)return`<div class="empty"><p class="hand">Tu cuaderno está vacío</p><p>Agregá tu primera receta con el botón <b>Nueva receta</b>: desde un archivo, como foto o escribiéndola.</p><button class="btn" data-act="samples">Ver con 2 recetas de ejemplo</button></div>`;
+function empty(){if(!S.recipes.length)return`<div class="empty"><p class="hand">Tu cuaderno está vacío</p><p>Agregá tu primera receta con el botón <b>Nueva receta</b>: desde un archivo, como foto o escribiéndola.</p><div class="linkbtns" style="justify-content:center"><a class="btn" href="#manual">${I.help}Cómo se usa</a><button class="btn" data-act="samples">Ver con 2 recetas de ejemplo</button></div></div>`;
   return`<div class="empty"><p class="hand">No encontré nada</p><p>Probá con otra palabra o elegí la pestaña <b>Todas</b>.</p></div>`}
 
 /* ---------- Hoja de una receta ---------- */
-function bar(title,back){return`<div class="bar"><div class="wrap"><a class="ibtn" href="${back}" aria-label="Volver">${I.back}</a><h2 class="hand">${esc(title)}</h2></div></div>`}
+function bar(title,back,right){return`<div class="bar"><div class="wrap"><a class="ibtn" href="${back}" aria-label="Volver">${I.back}</a><h2 class="hand">${esc(title)}</h2>${right||''}</div></div>`}
 function renderDetail(id){
   const r=byId(id);if(!r){go('');return}
   $('#fab').hidden=true;
   const foto=r.kind==='foto';
   const info=[r.category,r.time&&'⏱ '+r.time,r.servings&&'🍽 '+r.servings].filter(Boolean);
-  app.innerHTML=`${bar('Recetas de familia','#')}
+  app.innerHTML=`${bar('Recetas de familia','#',`<span class="right"><a class="ibtn" href="#equivalencias" aria-label="Equivalencias">${I.swap}</a></span>`)}
   <div class="wrap">
   <article class="page">
     <h1>${esc(r.title)}</h1>
@@ -571,7 +647,8 @@ async function renderSettings(){
     <div class="actions" id="bk">${S.backup?`<button class="btn pri" data-act="bkshare">${I.share}Enviar a Drive, WhatsApp…</button><button class="btn" data-act="bksave">Guardar archivo</button>`:`<button class="btn pri" data-act="bkmake">Preparar respaldo</button>`}<button class="btn" data-act="bkload">Restaurar desde un respaldo</button></div></section>
   <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Instalar en el celular</h3>
     ${standalone?'<p style="margin:0">Ya está instalada. ¡Listo!</p>':S.installEvt?`<button class="btn pri" data-act="install">Instalar Recetas de familia</button>`:ios?'<p style="margin:0">En iPhone: abrila en Safari, tocá el botón <b>Compartir</b> y elegí <b>Agregar a inicio</b>. Así queda con su ícono de cuaderno y iPhone no borra tus recetas.</p>':'<p style="margin:0">En Android: abrí el menú de Chrome (⋮) y elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p>'}
-  </section><p class="ver">Recetas de familia · versión 3</p></div>`;
+  </section>
+  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a></div></section><p class="ver">Recetas de familia · versión 4</p></div>`;
 }
 const b64=blob=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(blob)});
 function unb64(d){const [h,b]=d.split(',');const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})}
@@ -677,6 +754,7 @@ document.addEventListener('click',async e=>{
   case'bkshare':{let f=S.backup;if(navigator.canShare&&!navigator.canShare({files:[f]}))f=new File([f],f.name.replace(/\.json$/,'.txt'),{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Respaldo de Recetas de familia'});await markBackup();renderSettings();toast('Respaldo enviado')}catch(err){if(!err||err.name!=='AbortError')toast('No se pudo compartir: usá “Guardar archivo”')}}else toast('Tu navegador no permite enviarlo directo: usá “Guardar archivo”');break}
   case'bksave':download(S.backup,S.backup.name);await markBackup();renderSettings();toast('Archivo guardado en Descargas');break;
   case'bkload':$('#fBackup').value='';$('#fBackup').click();break;
+  case'jump':{const t=document.getElementById(el.dataset.id);if(t){const y=t.getBoundingClientRect().top+scrollY-140;scrollTo({top:y,behavior:'smooth'})}break}
   case'install':if(S.installEvt){S.installEvt.prompt();S.installEvt=null;renderSettings()}break;
   }
 });
@@ -688,6 +766,27 @@ $('#fCover').addEventListener('change',async e=>{const f=e.target.files[0];if(!f
 $('#fComment').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(S.commentImg)await dropImage(S.commentImg);S.commentImg=await saveImage(f,'normal');$('#cprev').innerHTML=`<div class="photos" style="margin:8px 0"><div class="ph-item" style="aspect-ratio:1"><img data-img="${esc(S.commentImg)}" alt="Foto para el comentario"><div class="ctl"><span></span><button type="button" data-act="rmcphoto" aria-label="Quitar foto">×</button><span></span></div></div></div>`;hydrate($('#cprev'))}catch(err){toast('No se pudo abrir la foto')}});
 $('#fBackup').addEventListener('change',e=>{const f=e.target.files[0];if(f)restore(f)});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.installEvt=e});
+
+/* ---------- Manual y equivalencias ---------- */
+const backTo=()=>S.prevHash&&S.prevHash!=='manual'&&S.prevHash!=='equivalencias'?'#'+S.prevHash:'#';
+function renderManual(){$('#fab').hidden=true;
+  app.innerHTML=`${bar('Manual de uso',backTo())}<div class="wrap man"><p style="margin:16px 2px 12px">Tocá cada tema para abrirlo.</p>
+  ${MANUAL.map(([t,h],i)=>`<details${i===0?' open':''}><summary>${t}</summary><div class="body">${h}</div></details>`).join('')}
+  <div class="linkbtns" style="margin:16px 0"><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a></div></div>`}
+function subCard(x){const s=norm([x.k,x.a||'',...x.o,x.t].join(' '));return`<article class="eq" data-s="${esc(s)}"><h3>${esc(x.k)}<small>${esc(x.c)}</small></h3><div class="lbl">Se reemplaza con</div><ul>${x.o.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>${x.t?`<p class="tip">${esc(x.t)}</p>`:''}</article>`}
+function renderEquiv(){$('#fab').hidden=true;
+  app.innerHTML=`${bar('Equivalencias',backTo())}<div class="wrap">
+  <div class="tools" style="top:56px"><label class="search">${I.search}<span class="sr">Buscar</span><input id="eqq" type="search" placeholder="Buscar: manteca, miel, huevo, taza…" autocomplete="off"></label>
+  <div class="tabs"><button class="tab" type="button" data-act="jump" data-id="eq-r">Reemplazos</button><button class="tab" type="button" data-act="jump" data-id="eq-m">Tazas y gramos</button><button class="tab" type="button" data-act="jump" data-id="eq-h">Horno</button></div></div>
+  <section id="eq-r"><h2 class="sec">Reemplazos</h2><p class="hint" style="margin:0 0 10px">Para cuando te falta un ingrediente. Las cantidades son aproximadas y el resultado puede cambiar un poco.</p><div class="eqlist">${SUBS.map(subCard).join('')}</div></section>
+  <section id="eq-m"><h2 class="sec">Tazas, cucharadas y gramos</h2><p class="hint" style="margin:0 0 10px">Con taza de 240 a 250 ml, llenada sin apretar. Varía según la marca y cómo se llene.</p>
+  <table class="tbl stack"><thead><tr><th>Ingrediente</th><th>1 taza</th><th>1 cucharada</th></tr></thead><tbody>${MEDIDAS.map(m=>`<tr data-s="${esc(norm(m.join(' ')+' taza cucharada cda gramos peso'))}"><td>${esc(m[0])}</td><td class="n" data-l="1 taza">${esc(m[1])}</td><td class="n" data-l="1 cda">${esc(m[2])}</td></tr>`).join('')}</tbody></table>
+  <table class="tbl" style="margin-top:12px"><thead><tr><th>Medida</th><th>Equivale a</th></tr></thead><tbody>${MEDIDAS2.map(m=>`<tr data-s="${esc(norm(m.join(' ')+' medida cucharadita'))}"><td>${esc(m[0])}</td><td>${esc(m[1])}</td></tr>`).join('')}</tbody></table></section>
+  <section id="eq-h" style="margin-bottom:24px"><h2 class="sec">Temperaturas del horno</h2>
+  <table class="tbl stack"><thead><tr><th>Horno</th><th>Temperatura</th><th>Para</th></tr></thead><tbody>${HORNO.map(m=>`<tr data-s="${esc(norm(m.join(' ')+' horno temperatura grados'))}"><td>${esc(m[0])}</td><td class="n" data-l="Temperatura">${esc(m[1])}</td><td data-l="Para">${esc(m[2])}</td></tr>`).join('')}</tbody></table></section>
+  <p class="hint" id="eqnone" hidden style="text-align:center;margin:20px 0">No encontré nada con esa palabra.</p></div>`;
+  const q=$('#eqq');q.addEventListener('input',()=>{const w=norm(q.value).split(/\s+/).filter(Boolean);let n=0;app.querySelectorAll('[data-s]').forEach(el=>{const ok=!w.length||w.every(x=>el.dataset.s.includes(x));el.hidden=!ok;if(ok)n++});
+    app.querySelectorAll('section').forEach(sec=>{sec.hidden=!!w.length&&!sec.querySelector('[data-s]:not([hidden])')});$('#eqnone').hidden=n>0})}
 
 /* ---------- Versiones nuevas ---------- */
 let updShown=false,lastCheck=0;
@@ -711,7 +810,7 @@ async function handleInbox(){let meta=null;const files=[];
 
 /* ---------- Navegación ---------- */
 async function route(){
-  const h=decodeURIComponent(location.hash.slice(1));
+  const h=decodeURIComponent(location.hash.slice(1));S.prevHash=S.curHash||'';S.curHash=h;
   if(!$('#sheet').hidden&&!S._keepSheet)closeSheet();
   if(!$('#viewer').hidden)closeViewer();
   if(S.commentImg&&!h.startsWith('receta-')){await dropImage(S.commentImg);S.commentImg=null}
@@ -724,6 +823,8 @@ async function route(){
   if(h.startsWith('editar-')){const r=byId(h.slice(7));if(!r)return go('');if(!S.draft||S.draft.id!==r.id)startEdit(r);return renderEdit()}
   if(h==='borrador')return S.draft?renderEdit():go('');
   if(h==='ajustes')return renderSettings();
+  if(h==='manual')return renderManual();
+  if(h==='equivalencias')return renderEquiv();
   renderList();
 }
 addEventListener('hashchange',route);
