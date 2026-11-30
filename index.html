@@ -219,6 +219,9 @@ a.choice{color:inherit;text-decoration:none}
 .man .body{padding:0 16px 14px}
 .man .body p{margin:0 0 8px}.man .body ul{margin:0 0 8px;padding-left:20px}.man .body li{margin:4px 0}
 .linkbtns{display:flex;flex-wrap:wrap;gap:8px}
+.subh{margin:6px 0 0;font-size:15px;color:var(--soft);font-weight:800}
+.social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.social .btn{padding:0 8px}
 .reco{margin-top:10px;border:0;background:#fff;color:var(--cover);border-radius:99px;min-height:40px;padding:0 16px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .reco svg{width:18px;height:18px}
 .recocard{margin:18px 0 8px;background:var(--paper);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:5px solid var(--pen)}
@@ -257,11 +260,12 @@ const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_W='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const MAMMOTH='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-const APP_VERSION=5;
-const NOVEDADES=['Nuevo botón ♥ Recomendar la app en la pantalla principal: mandale el link a quien quieras por WhatsApp en un toque.'];
+const APP_VERSION=6;
+const NOVEDADES=['Compartí tus recetas en redes sociales: Instagram, Facebook y X. La app arma una imagen lista para publicar y te copia el texto.'];
 const APP_URL=location.origin+location.pathname.replace(/index\.html$/,'');
 const APP_SHORT=APP_URL.replace(/^https?:\/\//,'').replace(/\/$/,'');
 const APP_MSG=()=>`Te recomiendo *Recetas de familia*, un cuaderno de recetas gratis para el celular.\nGuardás recetas en texto o en foto (¡hasta las escritas a mano!), las encontrás rápido y las compartís por WhatsApp. No hace falta registrarse y funciona sin internet.\nInstalala acá: ${APP_URL}`;
+const SOCIAL_TXT=r=>`${r.title}\n\nDel cuaderno de recetas de mi familia.\nGuardá las tuyas gratis en Recetas de familia: ${APP_URL}\n\n#recetas #recetasdefamilia #cocinacasera`;
 const INVITE=()=>`Guardá tus recetas gratis en *Recetas de familia*: ${APP_URL}`;
 const SUBS=[
  {k:'Harina leudante',c:'100 g',o:['100 g de harina 0000 + 1 cdita colmada (4 a 5 g) de polvo de hornear'],t:'Tamizá todo junto 2 o 3 veces para que el polvo quede bien repartido.'},
@@ -307,6 +311,7 @@ const MANUAL=[
  ['Comentarios y fotos',`<p>Abajo de cada receta podés anotar cómo te salió o cambios para la próxima, y sumar una foto del resultado. El buscador también encuentra lo que escribís en los comentarios.</p>`],
  ['Editar, marcar favorita o borrar',`<p>Dentro de la receta: <b>Editar</b> para cambiar cualquier dato, <b>Marcar favorita</b> para que aparezca en la pestaña ★, y <b>Borrar</b> (pide confirmación y no se puede deshacer).</p>`],
  ['Compartir una receta',`<p>En la receta tocá <b>Compartir</b>:</p><ul><li><b>Enviar a otro recetario:</b> llega completa, con fotos, lista para agregar a su app.</li><li><b>Mandar como imagen o foto:</b> para cualquiera, aunque no tenga la app.</li><li><b>Mandar como texto:</b> se abre WhatsApp con la receta escrita.</li></ul><p>Todas van con el link para que la otra persona se instale la app gratis.</p>`],
+ ['Publicar en redes sociales',`<p>En la receta tocá <b>Compartir</b> y abajo elegí la red:</p><ul><li><b>Instagram o Facebook:</b> la app arma una imagen con la foto o los ingredientes, el título y el nombre de la app, y copia el texto para acompañarla. En el menú que se abre elegí Instagram o Facebook y pegá el texto.</li><li><b>X (Twitter):</b> se abre la publicación con el texto y el link listos.</li></ul>`],
  ['Recomendar la app',`<p>Tocá <b>♥ Recomendar la app</b> en la pantalla principal (debajo del nombre) y mandale el link a quien quieras por WhatsApp. También está en ⚙ <b>Ajustes</b>.</p>`],
  ['Recibir una receta de otro recetario',`<p>Te llega un archivo que se llama <b>Abrir con Recetas de familia…</b></p><ul><li><b>Android:</b> en WhatsApp mantené apretado el archivo → <b>Compartir</b> → <b>Recetas</b>. Si no aparece, descargalo y en la app andá a <b>Nueva receta → Desde un archivo</b>.</li><li><b>iPhone:</b> tocá el archivo → <b>Compartir</b> → <b>Guardar en Archivos</b>. Después, en la app: <b>Nueva receta → Desde un archivo</b>.</li></ul>`],
  ['Respaldo y celular nuevo',`<p>Como todo se guarda en tu celular, hacé un respaldo cada tanto: ⚙ <b>Ajustes → Preparar respaldo</b> y guardalo en Google Drive o mandátelo por WhatsApp. La app te avisa si pasó más de un mes.</p><p>En un celular nuevo instalá la app y usá <b>Restaurar desde un respaldo</b>: vuelven todas las recetas con fotos y comentarios.</p>`],
@@ -541,17 +546,42 @@ async function renderCard(r){
   lay(true);
   return await new Promise(res=>c.toBlob(res,'image/jpeg',.9));
 }
+async function renderSocial(r){
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const HF='Caveat, cursive',BF='"Nunito Sans", system-ui, sans-serif';
+  const imgId=r.kind==='foto'?(r.photos||[])[0]:r.cover;let pic=null;if(imgId){const im=await get('images',imgId);if(im)pic=await bitmap(im.full).catch(()=>null)}
+  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+  // tapa roja con titulo
+  x.font=`700 92px ${HF}`;let tl=wrapText(x,r.title,W-140);if(tl.length>2){tl=tl.slice(0,2);tl[1]=tl[1].replace(/\s*\S*$/,'')+'…'}
+  const top=90+tl.length*96;x.fillStyle='#c8102e';x.fillRect(0,0,W,top);x.fillStyle='#ffffff';tl.forEach((l,i)=>x.fillText(l,70,40+92+i*96-20));
+  x.fillStyle='#d7dbe3';for(let i=20;i<W;i+=40){x.beginPath();x.arc(i,top,10,0,7);x.fill()}
+  const foot=150,y0=top+24,h0=H-foot-y0-24;
+  if(pic){const box={x:40,y:y0,w:W-80,h:h0};x.save();x.beginPath();x.roundRect?x.roundRect(box.x,box.y,box.w,box.h,24):x.rect(box.x,box.y,box.w,box.h);x.clip();
+    if(r.kind==='foto'){x.fillStyle='#f2f4f8';x.fillRect(box.x,box.y,box.w,box.h);const s=Math.min(box.w/pic.width,box.h/pic.height),w=pic.width*s,h=pic.height*s;x.drawImage(pic,box.x+(box.w-w)/2,box.y+(box.h-h)/2,w,h)}
+    else{const s=Math.max(box.w/pic.width,box.h/pic.height),w=pic.width*s,h=pic.height*s;x.drawImage(pic,box.x+(box.w-w)/2,box.y+(box.h-h)/2,w,h)}x.restore()}
+  else{x.strokeStyle='#d6e2f3';x.lineWidth=2;for(let yy=y0+60;yy<y0+h0;yy+=56){x.beginPath();x.moveTo(40,yy);x.lineTo(W-40,yy);x.stroke()}
+    x.strokeStyle='#ef9a9a';x.lineWidth=3;x.beginPath();x.moveTo(110,y0);x.lineTo(110,y0+h0);x.stroke();
+    let yy=y0+52;x.fillStyle='#1d3f8c';x.font=`700 60px ${HF}`;x.fillText('Ingredientes',140,yy);yy+=64;x.font=`400 38px ${BF}`;
+    for(const i of (r.ingredients||[])){if(yy>y0+h0-40){x.fillStyle='#5b6270';x.fillText('…',140,yy);break}const t=/^— /.test(i)?i.slice(2).toUpperCase():'• '+i;const ls=wrapText(x,t,W-200);x.fillStyle='#111111';x.fillText(ls[0]+(ls.length>1?'…':''),140,yy);yy+=56}
+    const st=r.steps||[];if(st.length&&yy<y0+h0-180){yy+=36;x.fillStyle='#1d3f8c';x.font=`700 60px ${HF}`;x.fillText('Preparación',140,yy);yy+=64;x.font=`400 38px ${BF}`;
+      for(let i=0;i<st.length;i++){const ls=wrapText(x,(i+1)+'. '+st[i],W-200);for(const l of ls){if(yy>y0+h0-30){x.fillStyle='#5b6270';x.fillText('…',140,yy);i=st.length;break}x.fillStyle='#111111';x.fillText(l,140,yy);yy+=56}}}}
+  x.fillStyle='#1d3f8c';x.fillRect(0,H-foot,W,foot);x.fillStyle='#ffffff';x.font=`700 64px ${HF}`;x.fillText('Recetas de familia',70,H-foot+72);
+  x.font=`600 30px ${BF}`;x.globalAlpha=.9;x.fillText('Guardá tus recetas gratis · '+APP_SHORT,70,H-foot+118);x.globalAlpha=1;
+  return await new Promise(res=>c.toBlob(res,'image/jpeg',.9));
+}
 function recipeText(r){const L=[`*${r.title}*`];const info=[r.category,r.time,r.servings].filter(Boolean).join(' · ');if(info)L.push(`_${info}_`);
   if((r.ingredients||[]).length){L.push('','*Ingredientes*');r.ingredients.forEach(i=>L.push(/^— /.test(i)?'_'+i.slice(2)+'_':'• '+i))}
   if((r.steps||[]).length){L.push('','*Preparación*');r.steps.forEach((s,i)=>L.push(`${i+1}. ${s}`))}
   if(r.kind==='foto'&&r.transcription)L.push('',r.transcription);
   if(r.notes)L.push('','*Notas*',r.notes);L.push('','—',INVITE());return L.join('\n')}
 const slug=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'receta';
-async function prepareShare(r){S.share=null;S.shareRec=null;S.shareFor=r.id;try{let files=[];
+async function prepareShare(r){S.share=null;S.shareRec=null;S.shareSocial=null;S.shareFor=r.id;try{let files=[];
   if(r.kind==='foto'){let i=0;for(const p of r.photos||[]){const im=await get('images',p);if(im)files.push(new File([im.full],`${slug(r.title)}-${++i}.jpg`,{type:'image/jpeg'}))}}
   else{const b=await renderCard(r);if(b)files.push(new File([b],`${slug(r.title)}.jpg`,{type:'image/jpeg'}))}
   if(S.shareFor===r.id)S.share=files}catch(e){if(S.shareFor===r.id)S.share=[]}
-  try{const f=await recipeFile(r);if(S.shareFor===r.id)S.shareRec=f}catch(e){}}
+  try{const f=await recipeFile(r);if(S.shareFor===r.id)S.shareRec=f}catch(e){}
+  try{const b=await renderSocial(r);if(b&&S.shareFor===r.id)S.shareSocial=new File([b],`${slug(r.title)}-redes.jpg`,{type:'image/jpeg'})}catch(e){}}
 async function recipeFile(r){const images={};for(const id of recipeImgs(r)){const im=await get('images',id);if(im)images[id]=await b64(im.full)}
   const rec={};for(const k in r)if(k!=='id'&&k!=='fav')rec[k]=r[k];
   const data={app:'mi-recetario-receta',version:1,nota:'Para agregar esta receta abrila con la app Recetas de familia: '+location.origin+location.pathname,recipe:rec,images};
@@ -560,7 +590,10 @@ function doShare(r){const foto=r.kind==='foto';const wa='https://wa.me/?text='+e
   openSheet(`<h3>Compartir “${esc(r.title)}”</h3>
    <button class="choice" data-act="sharerec"><span class="ico">${I.book}</span><span><b>Enviar a otro recetario</b><span>Llega completa, con fotos y todo. La otra persona la agrega a su app sin cargar nada.</span></span></button>
    <button class="choice" data-act="shareimg"><span class="ico">${I.share}</span><span><b>${foto?'Mandar la foto':'Mandar como imagen'}</b><span>Para cualquiera: la ve en WhatsApp aunque no tenga la app.</span></span></button>
-   <a class="choice" href="${esc(wa)}" target="_blank" rel="noopener"><span class="ico">${I.text}</span><span><b>Mandar como texto</b><span>Se abre WhatsApp con la receta escrita.</span></span></a>`)}
+   <a class="choice" href="${esc(wa)}" target="_blank" rel="noopener"><span class="ico">${I.text}</span><span><b>Mandar como texto</b><span>Se abre WhatsApp con la receta escrita.</span></span></a>
+   <h4 class="subh">En redes sociales</h4>
+   <div class="social"><button class="btn" type="button" data-act="social" data-n="Instagram">Instagram</button><button class="btn" type="button" data-act="social" data-n="Facebook">Facebook</button><a class="btn" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(r.title+' 😋\nDel cuaderno de recetas de mi familia. Guardá las tuyas gratis en Recetas de familia:')}&url=${encodeURIComponent(APP_URL)}" target="_blank" rel="noopener">X (Twitter)</a></div>
+   <p class="hint" style="margin:0">Para Instagram y Facebook la app arma una imagen lista para publicar y te copia el texto: elegí la red en el menú que se abre y pegá el texto.</p>`)}
 async function shareFiles(files,title,fallback,text){
   if(!files){toast('Preparando… probá de nuevo en un segundo');return}
   if(!files.length){toast('No se pudo preparar el archivo');return}
@@ -655,7 +688,7 @@ async function renderSettings(){
   <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Instalar en el celular</h3>
     ${standalone?'<p style="margin:0">Ya está instalada. ¡Listo!</p>':S.installEvt?`<button class="btn pri" data-act="install">Instalar Recetas de familia</button>`:ios?'<p style="margin:0">En iPhone: abrila en Safari, tocá el botón <b>Compartir</b> y elegí <b>Agregar a inicio</b>. Así queda con su ícono de cuaderno y iPhone no borra tus recetas.</p>':'<p style="margin:0">En Android: abrí el menú de Chrome (⋮) y elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p>'}
   </section>
-  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a><button class="btn pri" type="button" data-act="shareapp">${I.heart}Recomendar la app</button></div></section><p class="ver">Recetas de familia · versión 5</p></div>`;
+  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a><button class="btn pri" type="button" data-act="shareapp">${I.heart}Recomendar la app</button></div></section><p class="ver">Recetas de familia · versión 6</p></div>`;
 }
 const b64=blob=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(blob)});
 function unb64(d){const [h,b]=d.split(',');const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})}
@@ -761,6 +794,10 @@ document.addEventListener('click',async e=>{
   case'bkshare':{let f=S.backup;if(navigator.canShare&&!navigator.canShare({files:[f]}))f=new File([f],f.name.replace(/\.json$/,'.txt'),{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Respaldo de Recetas de familia'});await markBackup();renderSettings();toast('Respaldo enviado')}catch(err){if(!err||err.name!=='AbortError')toast('No se pudo compartir: usá “Guardar archivo”')}}else toast('Tu navegador no permite enviarlo directo: usá “Guardar archivo”');break}
   case'bksave':download(S.backup,S.backup.name);await markBackup();renderSettings();toast('Archivo guardado en Descargas');break;
   case'bkload':$('#fBackup').value='';$('#fBackup').click();break;
+  case'social':{if(!r)break;const f=S.shareFor===r.id?S.shareSocial:null;if(!f){toast('Preparando la imagen… probá de nuevo en un segundo');break}
+    const cap=SOCIAL_TXT(r);try{navigator.clipboard&&navigator.clipboard.writeText(cap).catch(()=>{})}catch(err){}
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});closeSheet();toast('Texto copiado: pegalo en tu publicación');break}catch(err){if(err&&err.name==='AbortError')break}}
+    download(f,f.name);closeSheet();toast(`Guardé la imagen y copié el texto. Abrí ${el.dataset.n} y publicala desde tu galería.`);break}
   case'shareapp':{const text=APP_MSG();
     if(navigator.share&&(!navigator.canShare||navigator.canShare({text}))){try{await navigator.share({title:'Recetas de familia',text});break}catch(err){if(err&&err.name==='AbortError')break}}
     openSheet(`<h3>Recomendar la app</h3><p class="hint" style="margin:0">Mandale este mensaje a quien quieras:</p><p class="notes" style="margin:0;background:var(--chip);border-radius:12px;padding:12px">${esc(text.replace(/\*/g,''))}</p>
