@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SAVIA · Recetas y legado</title>
+<title>SAVIA · Recetas con legado</title>
 <meta name="theme-color" content="#c8102e">
 <meta name="description" content="Tu cuaderno de recetas: en texto o en foto, con comentarios, categorías y buscador. Funciona sin internet.">
 <link rel="manifest" href="manifest.json">
@@ -310,14 +310,14 @@ const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_W='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const MAMMOTH='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-const APP_VERSION=7;
-const NOVEDADES=['¡Nuevo nombre! Ahora la app se llama SAVIA · Recetas y legado, con ícono nuevo.','Nuevo diseño: la receta del día arriba, accesos rápidos y tus recetas con fotos grandes.','Nuevo botón 💡 Ideas y sugerencias para mandarnos lo que se te ocurra.','Si SAVIA te sirve, ahora podés invitarnos un ☕ cafecito desde Ajustes.'];
+const APP_VERSION=8;
+const NOVEDADES=['¡Nuevo nombre! Ahora la app se llama SAVIA · Recetas con legado, con ícono nuevo.','Nuevo diseño: la receta del día arriba, accesos rápidos y tus recetas con fotos grandes.','Nuevo botón 💡 Ideas y sugerencias para mandarnos lo que se te ocurra.','Si SAVIA te sirve, ahora podés invitarnos un ☕ cafecito desde Ajustes.'];
 const W3F_KEY='121abf70-6c7c-4cc2-8d98-c8d01a62ca17';
 const APOYO_URL='https://cafecito.app/savia-legado'; // link para apoyar la app (Mercado Pago, Cafecito, Ko-fi…): cuando esté, aparece el botón
 const APOYO_TXT='☕ Invitame un cafecito';
 const APP_URL=location.origin+location.pathname.replace(/index\.html$/,'');
 const APP_SHORT=APP_URL.replace(/^https?:\/\//,'').replace(/\/$/,'');
-const APP_MSG=()=>`Te recomiendo *SAVIA · Recetas y legado*, una app gratis para guardar las recetas de la familia.\nGuardás recetas en texto o en foto (¡hasta las escritas a mano!), las encontrás rápido y las compartís por WhatsApp. No hace falta registrarse y funciona sin internet.\nInstalala acá: ${APP_URL}`;
+const APP_MSG=()=>`Te recomiendo *SAVIA · Recetas con legado*, una app gratis para guardar las recetas de la familia.\nGuardás recetas en texto o en foto (¡hasta las escritas a mano!), las encontrás rápido y las compartís por WhatsApp. No hace falta registrarse y funciona sin internet.\nInstalala acá: ${APP_URL}`;
 const SOCIAL_TXT=r=>`${r.title}\n\nDel cuaderno de recetas de mi familia.\nGuardá las tuyas gratis en SAVIA: ${APP_URL}\n\n#recetas #recetasdefamilia #cocinacasera`;
 const INVITE=()=>`Guardá tus recetas gratis en *SAVIA*: ${APP_URL}`;
 const SUBS=[
@@ -517,7 +517,7 @@ function renderList(){
   const list=filtered();
   const oldBackup=S.recipes.length>=3&&(!S.lastBackup||Date.now()-S.lastBackup>30*864e5);
   app.innerHTML=`<div class="wrap home">
-    <header class="hhead"><div><h1 class="brand">SAVIA</h1><div class="tag">Recetas y legado</div></div><div class="hbtns"><button class="sq" type="button" data-act="shareapp" aria-label="Recomendar la app">${I.heart}</button><a class="sq" href="#manual" aria-label="Manual de uso">${I.help}</a></div></header>
+    <header class="hhead"><div><h1 class="brand">SAVIA</h1><div class="tag">Recetas con legado</div></div><div class="hbtns"><button class="sq" type="button" data-act="shareapp" aria-label="Recomendar la app">${I.heart}</button><a class="sq" href="#manual" aria-label="Manual de uso">${I.help}</a></div></header>
     ${hero()}
     <div class="quick">
       <button class="qa" type="button" data-act="new"><span style="background:#c8102e">${I.pen}</span>Nueva</button>
@@ -759,7 +759,7 @@ async function renderSettings(){
   <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Instalar en el celular</h3>
     ${standalone?'<p style="margin:0">Ya está instalada. ¡Listo!</p>':S.installEvt?`<button class="btn pri" data-act="install">Instalar SAVIA</button>`:ios?'<p style="margin:0">En iPhone: abrila en Safari, tocá el botón <b>Compartir</b> y elegí <b>Agregar a inicio</b>. Así queda con su ícono de cuaderno y iPhone no borra tus recetas.</p>':'<p style="margin:0">En Android: abrí el menú de Chrome (⋮) y elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p>'}
   </section>
-  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a><button class="btn" type="button" data-act="ideas">${I.bulb}Ideas y sugerencias</button><button class="btn pri" type="button" data-act="shareapp">${I.heart}Recomendar la app</button>${APOYO_URL?`<a class="btn" href="${esc(APOYO_URL)}" target="_blank" rel="noopener">${esc(APOYO_TXT)}</a>`:''}</div></section><p class="ver">SAVIA · versión 7</p></div>`;
+  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a><button class="btn" type="button" data-act="ideas">${I.bulb}Ideas y sugerencias</button><button class="btn pri" type="button" data-act="shareapp">${I.heart}Recomendar la app</button>${APOYO_URL?`<a class="btn" href="${esc(APOYO_URL)}" target="_blank" rel="noopener">${esc(APOYO_TXT)}</a>`:''}</div></section><p class="ver">SAVIA · versión 8</p></div>`;
 }
 const b64=blob=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(blob)});
 function unb64(d){const [h,b]=d.split(',');const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})}

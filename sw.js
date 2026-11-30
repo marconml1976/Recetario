@@ -1,6 +1,6 @@
-/* SAVIA · Recetas y legado: service worker */
+/* SAVIA · Recetas con legado: service worker */
 // Guarda la app en el celular para que funcione sin internet.
-const APP = 'recetario-app-v3';
+const APP = 'recetario-app-v4';
 const LIBS = 'recetario-libs';
 const INBOX = 'recetario-inbox';
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];

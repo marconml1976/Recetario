@@ -1,4 +1,4 @@
-# SAVIA · Recetas y legado
+# SAVIA · Recetas con legado
 
 El cuaderno de recetas de la familia. La app está publicada en https://marconml1976.github.io/Recetario/
 
