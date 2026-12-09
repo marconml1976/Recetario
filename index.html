@@ -97,6 +97,7 @@ a{color:inherit}
 .ing label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .ing input{width:20px;height:20px;margin:6px 0 0;accent-color:var(--cover);flex:none}
 .ing input:checked+span{text-decoration:line-through;color:var(--soft)}
+.linkish{border:0;background:none;color:var(--pen);font:inherit;font-weight:700;text-decoration:underline;padding:4px 0;cursor:pointer}
 .steps li::marker{font:700 22px Caveat,cursive;color:var(--acc)}
 .notes{white-space:pre-wrap}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
@@ -310,8 +311,8 @@ const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_W='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const MAMMOTH='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-const APP_VERSION=8;
-const NOVEDADES=['¡Nuevo nombre! Ahora la app se llama SAVIA · Recetas con legado, con ícono nuevo.','Nuevo diseño: la receta del día arriba, accesos rápidos y tus recetas con fotos grandes.','Nuevo botón 💡 Ideas y sugerencias para mandarnos lo que se te ocurra.','Si SAVIA te sirve, ahora podés invitarnos un ☕ cafecito desde Ajustes.'];
+const APP_VERSION=9;
+const NOVEDADES=['Ahora las recetas de puño y letra también pueden tener la lista de ingredientes para ir tildando: tocá Editar y completá "Ingredientes para ir tildando".','Los ingredientes que tildás quedan marcados aunque salgas de la receta y vuelvas, y podés destildar todo con un toque.','Cuando pasás una foto a texto, ahora se abre el texto para corregirlo al toque. También tenés el botón Corregir transcripción.'];
 const W3F_KEY='121abf70-6c7c-4cc2-8d98-c8d01a62ca17';
 const APOYO_URL='https://cafecito.app/savia-legado'; // link para apoyar la app (Mercado Pago, Cafecito, Ko-fi…): cuando esté, aparece el botón
 const APOYO_TXT='☕ Invitame un cafecito';
@@ -357,7 +358,7 @@ const MANUAL=[
  ['¿Qué es SAVIA?',`<p>Es tu cuaderno de recetas en el celular. Es <b>gratis</b>, no hace falta registrarse y funciona <b>sin internet</b>.</p><p>Las recetas, fotos y comentarios se guardan <b>solo en tu celular</b>: nadie más las ve, salvo que vos las compartas.</p>`],
  ['Instalarla en el celular',`<ul><li><b>Android (Chrome):</b> abrí el link de la app → menú ⋮ → <b>Instalar app</b>.</li><li><b>iPhone (Safari):</b> abrí el link → botón <b>Compartir</b> → <b>Agregar a inicio</b>. En iPhone usala siempre desde el ícono: así no se borran tus recetas.</li></ul>`],
  ['Agregar una receta',`<p>Tocá el botón rojo <b>+</b> de abajo (o <b>Nueva</b> en los accesos rápidos) y elegí:</p><ul><li><b>Desde un archivo:</b> PDF, Word, texto o una foto. La app la lee y separa título, ingredientes y pasos. También sirve para cargar una receta que te mandaron de otro recetario.</li><li><b>Pegar texto:</b> pegás una receta copiada de WhatsApp, de una web o de Google Lens.</li><li><b>Guardar como foto:</b> para recetas escritas a mano. La foto se guarda tal cual.</li><li><b>Escribirla:</b> completás vos los campos.</li></ul><p>Siempre podés revisar y corregir antes de tocar <b>Guardar receta</b>.</p>`],
- ['Recetas de puño y letra',`<p>Con <b>Guardar como foto</b> la imagen queda en buena calidad, sin tocarse. Podés agregar varias hojas y ordenarlas con las flechas ‹ ›.</p><p>Completá <b>Palabras para encontrarla</b> (por ejemplo: manzana, canela) para que el buscador la encuentre. Al abrirla, tocá la foto para verla en grande y usá ＋ para acercar.</p>`],
+ ['Recetas de puño y letra',`<p>Con <b>Guardar como foto</b> la imagen queda en buena calidad, sin tocarse. Podés agregar varias hojas y ordenarlas con las flechas ‹ ›.</p><p>Completá <b>Palabras para encontrarla</b> (por ejemplo: manzana, canela) para que el buscador la encuentre. Al abrirla, tocá la foto para verla en grande y usá ＋ para acercar.</p><p>Si la lectura de la letra salió con errores, tocá <b>Corregir transcripción</b> debajo del texto y arreglalo. Si querés ir tildando los ingredientes mientras cocinás, en <b>Editar</b> completá <b>Ingredientes para ir tildando</b> (uno por renglón). Aparecen debajo de la foto con su casillero.</p>`],
  ['Pasar una foto a texto',`<p>En una receta en foto tocá <b>Pasar a texto</b>. Hay dos formas:</p><ul><li><b>Pegar texto (lo más preciso, sobre todo con letra a mano):</b><br>Android: abrí la foto en Google Fotos → <b>Lens</b> → <b>Texto</b> → <b>Seleccionar todo</b> → <b>Copiar</b>.<br>iPhone: abrí la foto en Fotos → tocá el ícono de texto → <b>Seleccionar todo</b> → <b>Copiar</b>.<br>Después volvé a la app y tocá <b>Pegar del portapapeles</b>.</li><li><b>Leer automáticamente:</b> anda mejor con letra de imprenta. Antes podés recortar, girar y enderezar la foto. La primera vez necesita internet.</li></ul><p>La foto original nunca se borra.</p>`],
  ['Buscar y organizar',`<ul><li>El <b>buscador</b> encuentra por nombre, ingrediente, etiqueta o comentario. Escribí "zapallo" y aparecen todas las que lo llevan.</li><li>Las <b>pestañas</b> filtran por categoría, favoritas o recetas de puño y letra.</li><li>Las <b>etiquetas</b> (por ejemplo: rápida, de mamá) se escriben separadas por coma al editar.</li><li>Para crear, renombrar o borrar categorías: ⚙ <b>Ajustes</b>.</li></ul>`],
  ['Mientras cocinás',`<ul><li>Tocá cada ingrediente para tacharlo a medida que lo usás.</li><li>La <b>pantalla queda encendida</b> mientras mirás una receta. Lo apagás con el botón ☀.</li><li>Si te falta algo, abrí las <b>Equivalencias</b> (ícono ⇄ arriba de la receta) para ver con qué reemplazarlo.</li></ul>`],
@@ -549,6 +550,13 @@ function empty(){if(!S.recipes.length)return`<div class="empty"><p class="hand">
 
 /* ---------- Hoja de una receta ---------- */
 function bar(title,back,right){return`<div class="bar"><div class="wrap"><a class="ibtn" href="${back}" aria-label="Volver">${I.back}</a><h2 class="hand">${esc(title)}</h2>${right||''}</div></div>`}
+function ingList(r){const ing=r.ingredients||[];if(!ing.length)return'';let n=-1;
+  return`<h2>Ingredientes</h2><ul class="ing" id="ingList">${ing.map(i=>/^— /.test(i)?`<li><b>${esc(i.slice(2))}</b></li>`:`<li><label><input type="checkbox" data-n="${++n}"><span>${esc(i)}</span></label></li>`).join('')}</ul><button type="button" class="linkish" data-act="ingreset" hidden>Destildar todo</button>`}
+function ingWire(r){const ul=$('#ingList');if(!ul)return;const key='savia-ing-'+r.id;const rb=$('[data-act=ingreset]');
+  let st={};try{st=JSON.parse(sessionStorage.getItem(key)||'{}')}catch(e){}
+  const sync=()=>{const on=[...ul.querySelectorAll('input:checked')].map(x=>x.dataset.n);try{sessionStorage.setItem(key,JSON.stringify(Object.fromEntries(on.map(k=>[k,1]))))}catch(e){}if(rb)rb.hidden=!on.length};
+  ul.querySelectorAll('input').forEach(x=>{if(st[x.dataset.n])x.checked=true;x.addEventListener('change',sync)});
+  if(rb)rb.addEventListener('click',()=>{ul.querySelectorAll('input').forEach(x=>x.checked=false);sync()});sync()}
 function renderDetail(id){
   const r=byId(id);if(!r){go('');return}
   $('#fab').hidden=true;
@@ -561,11 +569,11 @@ function renderDetail(id){
     <div class="meta">${info.map(x=>`<span>${esc(x)}</span>`).join('<span>·</span>')}${foto?'<span class="badge">✍ De puño y letra</span>':''}</div>
     ${(r.tags||[]).length?`<div class="tags">${r.tags.map(t=>`<button class="tagbtn" data-act="findtag" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div>`:''}
     ${'wakeLock' in navigator?`<div><button class="awake" data-act="awake" aria-pressed="${S.awake}">☀ Pantalla ${S.awake?'siempre encendida':'normal'}</button></div>`:''}
-    ${foto?`<div class="gallery" id="gal">${(r.photos||[]).map((p,i)=>`<button type="button" data-act="view" data-i="${i}" aria-label="Ver hoja ${i+1} en grande"><img data-img="${esc(p)}" data-size="full" alt="Hoja ${i+1} de la receta"></button>`).join('')}</div><p class="hint">Tocá la foto para verla en grande${(r.photos||[]).length>1?' · deslizá para ver las otras hojas':''}.</p>`:
+    ${foto?`<div class="gallery" id="gal">${(r.photos||[]).map((p,i)=>`<button type="button" data-act="view" data-i="${i}" aria-label="Ver hoja ${i+1} en grande"><img data-img="${esc(p)}" data-size="full" alt="Hoja ${i+1} de la receta"></button>`).join('')}</div><p class="hint">Tocá la foto para verla en grande${(r.photos||[]).length>1?' · deslizá para ver las otras hojas':''}.</p>${ingList(r)}`:
       `${r.cover?`<div class="coverimg"><img data-img="${esc(r.cover)}" data-size="full" alt="Foto del plato" data-act="viewcover"></div>`:''}
-      ${(r.ingredients||[]).length?`<h2>Ingredientes</h2><ul class="ing">${r.ingredients.map(i=>/^— /.test(i)?`<li><b>${esc(i.slice(2))}</b></li>`:`<li><label><input type="checkbox"><span>${esc(i)}</span></label></li>`).join('')}</ul>`:''}
+      ${ingList(r)}
       ${(r.steps||[]).length?`<h2>Preparación</h2><ol class="steps">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}`}
-    ${foto&&r.transcription?`<h2>Transcripción</h2><p class="notes">${esc(r.transcription)}</p>`:''}
+    ${foto&&r.transcription?`<h2>Transcripción</h2><p class="notes">${esc(r.transcription)}</p><button type="button" class="btn" data-act="transedit">${I.pen}Corregir transcripción</button>`:''}
     ${r.notes?`<h2>Notas</h2><p class="notes">${esc(r.notes)}</p>`:''}
     <div class="actions" style="margin-top:32px">
       <button class="btn wa" data-act="share" id="shareBtn">${I.share}Compartir</button>
@@ -584,6 +592,7 @@ function renderDetail(id){
   </section>
   </div>`;
   hydrate(app);
+  ingWire(r);
   prepareShare(r);
   if(S.lastOpen!==r.id){S.lastOpen=r.id;put('meta',r.id,'lastOpen').catch(()=>{})}
   S.awakeWanted=S.awake;keepAwake(S.awake);
@@ -699,6 +708,7 @@ function renderEdit(){
   const d=S.draft;if(!d){go('');return}
   $('#fab').hidden=true;
   if(d._ing===undefined){d._ing=(d.ingredients||[]).map(i=>i.startsWith('— ')?i.slice(2)+':':i).join('\n');d._steps=(d.steps||[]).join('\n');d._tags=(d.tags||[]).join(', ')}
+  if(d.kind==='foto'&&!String(d._ing||'').trim()&&d.transcription){try{d._ing=(parseRecipe(d.transcription).ingredients||[]).map(i=>i.startsWith('— ')?i.slice(2)+':':i).join('\n')}catch(e){}}
   const foto=d.kind==='foto';const isNew=!byId(d.id);
   const back=isNew?'#':'#receta-'+d.id;
   const photoField=`<div class="field"><span>Fotos de la receta <small>se guardan tal cual, en buena calidad</small></span>
@@ -715,6 +725,7 @@ function renderEdit(){
     ${foto?`
     ${photoField}
     <label class="field"><span>Palabras para encontrarla <small>opcional: ingredientes principales</small></span><input class="in" data-f="keywords" value="${esc(d.keywords)}" placeholder="manzana, canela, masa quebrada"></label>
+    <label class="field"><span>Ingredientes para ir tildando <small>opcional, uno por renglón</small></span><textarea class="in" data-f="_ing" placeholder="3 huevos&#10;200 g de azúcar&#10;Para el relleno:">${esc(d._ing)}</textarea></label>
     <label class="field"><span>Transcripción <small>opcional, la foto no se toca</small></span><textarea class="in" data-f="transcription" style="min-height:90px">${esc(d.transcription)}</textarea></label>`:`
     ${d.photos.length?photoField:''}
     <div class="field"><span>Foto del plato <small>opcional</small></span>${d.cover?`<div class="photos"><div class="ph-item" style="aspect-ratio:4/3"><img data-img="${esc(d.cover)}" alt="Foto del plato"><div class="ctl"><span></span><button type="button" data-act="rmcover" aria-label="Quitar foto">×</button><span></span></div></div></div>`:`<button type="button" class="btn" data-act="addcover">${I.cam}Agregar foto</button>`}</div>
@@ -759,7 +770,7 @@ async function renderSettings(){
   <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Instalar en el celular</h3>
     ${standalone?'<p style="margin:0">Ya está instalada. ¡Listo!</p>':S.installEvt?`<button class="btn pri" data-act="install">Instalar SAVIA</button>`:ios?'<p style="margin:0">En iPhone: abrila en Safari, tocá el botón <b>Compartir</b> y elegí <b>Agregar a inicio</b>. Así queda con su ícono de cuaderno y iPhone no borra tus recetas.</p>':'<p style="margin:0">En Android: abrí el menú de Chrome (⋮) y elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p>'}
   </section>
-  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a><button class="btn" type="button" data-act="ideas">${I.bulb}Ideas y sugerencias</button><button class="btn pri" type="button" data-act="shareapp">${I.heart}Recomendar la app</button>${APOYO_URL?`<a class="btn" href="${esc(APOYO_URL)}" target="_blank" rel="noopener">${esc(APOYO_TXT)}</a>`:''}</div></section><p class="ver">SAVIA · versión 8</p></div>`;
+  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a><button class="btn" type="button" data-act="ideas">${I.bulb}Ideas y sugerencias</button><button class="btn pri" type="button" data-act="shareapp">${I.heart}Recomendar la app</button>${APOYO_URL?`<a class="btn" href="${esc(APOYO_URL)}" target="_blank" rel="noopener">${esc(APOYO_TXT)}</a>`:''}</div></section><p class="ver">SAVIA · versión 9</p></div>`;
 }
 const b64=blob=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(blob)});
 function unb64(d){const [h,b]=d.split(',');const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})}
@@ -838,12 +849,13 @@ document.addEventListener('click',async e=>{
     <button class="choice" data-act="ocrauto"><span class="ico">${I.text}</span><span><b>Leer automáticamente</b><span>Funciona mejor con letra de imprenta. Antes podés recortar y enderezar la foto.</span></span></button>
     <p class="hint" style="margin:0">La foto original no se toca.</p>`);break;
   case'ocrpaste':pasteSheet(r.id);break;
+  case'transedit':if(r)transSheet(r,false);break;
   case'ocrauto':{closeSheet();try{const n=(r.photos||[]).length;const blobs=[];for(let i=0;i<n;i++){const im=await get('images',r.photos[i]);if(!im)continue;const c=await cropFlow(im.full,n>1?`Hoja ${i+1} de ${n}`:'');if(!c)return;blobs.push(c)}
-    busy('Preparando la lectura…');const t=await ocr(blobs);closeSheet();r.transcription=t.trim();r.updated=Date.now();await put('recipes',r);renderDetail(r.id);toast(t.trim()?'Listo. Revisalo en Editar → Transcripción.':'No pude leer la letra. Probá con Google Lens.')}catch(err){closeSheet();toast(err.message||'No se pudo leer la foto')}break}
+    busy('Preparando la lectura…');const t=await ocr(blobs);closeSheet();r.transcription=t.trim();r.updated=Date.now();await put('recipes',r);renderDetail(r.id);if(t.trim())transSheet(r,true);else toast('No pude leer la letra. Probá con Google Lens.')}catch(err){closeSheet();toast(err.message||'No se pudo leer la foto')}break}
   case'npaste':closeSheet();pasteSheet(null);break;
   case'clipread':try{const t=await navigator.clipboard.readText();if(t)$('#pasteIn').value=t;else toast('El portapapeles está vacío')}catch(err){toast('Mantené apretado el cuadro y elegí Pegar')}break;
   case'pasteok':{const t=$('#pasteIn').value.trim();if(!t){toast('Pegá el texto primero');break}const tg=S._pasteTarget;S._pasteTarget=null;closeSheet();
-    if(tg){const rr=byId(tg);if(rr){rr.transcription=t;rr.updated=Date.now();await put('recipes',rr);renderDetail(rr.id);toast('Texto guardado. La foto original sigue igual.')}}
+    if(tg){const rr=byId(tg);if(rr){rr.transcription=t;rr.updated=Date.now();await put('recipes',rr);renderDetail(rr.id);transSheet(rr,true)}}
     else{const p=parseRecipe(t);S.draft=newDraft({...p,kind:'texto',_imported:true});go('borrador')}break}
   case'shareimg':if(r)shareFiles(S.shareFor===r.id?S.share:null,r.title,'Lo guardé en Descargas: adjuntalo en WhatsApp.',`*${r.title}*\nCompartida desde *SAVIA*, el cuaderno de recetas de la familia.\n${INVITE()}`);break;
   case'sharerec':if(r)shareFiles(S.shareFor===r.id&&S.shareRec?[S.shareRec]:null,r.title,'Guardé el archivo en Descargas: mandalo por WhatsApp como documento.',`Te mando la receta *${r.title}* para tu recetario.\nPara agregarla, abrí este archivo con la app *SAVIA*: en Android, Compartir → SAVIA; en iPhone, guardalo en Archivos y en la app elegí Nueva receta → Desde un archivo.\n¿No tenés la app? Es gratis: ${APP_URL}`);break;
@@ -889,6 +901,16 @@ $('#fCover').addEventListener('change',async e=>{const f=e.target.files[0];if(!f
 $('#fComment').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(S.commentImg)await dropImage(S.commentImg);S.commentImg=await saveImage(f,'normal');$('#cprev').innerHTML=`<div class="photos" style="margin:8px 0"><div class="ph-item" style="aspect-ratio:1"><img data-img="${esc(S.commentImg)}" alt="Foto para el comentario"><div class="ctl"><span></span><button type="button" data-act="rmcphoto" aria-label="Quitar foto">×</button><span></span></div></div></div>`;hydrate($('#cprev'))}catch(err){toast('No se pudo abrir la foto')}});
 $('#fBackup').addEventListener('change',e=>{const f=e.target.files[0];if(f)restore(f)});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.installEvt=e});
+
+/* ---------- Corregir la transcripción de una receta en foto ---------- */
+function transSheet(r,fresh){const noIng=!(r.ingredients||[]).length;
+  openSheet(`<h3>${fresh?'Revisá el texto':'Corregir transcripción'}</h3><p class="hint" style="margin:0">${fresh?'La lectura automática puede equivocarse: corregí lo que haga falta.':'Cambiá lo que quieras.'} La foto original no se toca.</p>
+  <textarea class="in" id="transIn" style="min-height:240px;font-size:16px">${esc(r.transcription||'')}</textarea>
+  ${noIng?`<label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="transIng" checked style="width:20px;height:20px;accent-color:var(--cover)">Armar con esto la lista de ingredientes para tildar</label>`:''}
+  <div class="actions"><button class="btn pri" type="button" id="transOk">Guardar</button><button class="btn" type="button" data-act="close">Cancelar</button></div>`);
+  $('#transOk').addEventListener('click',async()=>{const t=$('#transIn').value.trim();r.transcription=t;
+    const ck=$('#transIng');if(ck&&ck.checked&&t){try{const ing=parseRecipe(t).ingredients||[];if(ing.length)r.ingredients=ing}catch(e){}}
+    r.updated=Date.now();await put('recipes',r);closeSheet();renderDetail(r.id);toast('Guardado. La foto original sigue igual.')})}
 
 /* ---------- Ideas y sugerencias (llegan por email, sin mostrar la dirección) ---------- */
 function ideasSheet(){openSheet(`<h3>Ideas y sugerencias</h3><p class="hint" style="margin:0">¿Qué le agregarías o cambiarías a SAVIA? Leemos todo.</p>
