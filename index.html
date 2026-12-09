@@ -112,6 +112,15 @@ a{color:inherit}
 .tmr.done{background:var(--cover);animation:tmpulse 1s infinite}
 .tmr.done button{background:#fff;color:var(--cover)}
 @keyframes tmpulse{50%{transform:scale(1.04)}}
+.tip{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:8;max-width:520px;margin:0 auto;background:var(--pen);color:#fff;border-radius:20px;padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.28);animation:tipin .35s ease-out}
+.tip b.h{display:block;font:700 28px/1 Caveat,cursive;margin-bottom:4px}
+.tip p{margin:0;font-size:15px;line-height:1.45}
+.tip .tb{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.tip .tb button{border:0;border-radius:12px;min-height:40px;padding:0 14px;font:800 14px 'Nunito Sans',sans-serif;cursor:pointer;background:#fff;color:var(--pen)}
+.tip .tb .gh{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.tip .tb .nm{background:transparent;color:#fff;opacity:.8;text-decoration:underline;padding:0 4px;margin-left:auto;font-weight:600}
+@keyframes tipin{from{transform:translateY(20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tip{animation:none}}
 .linkish{border:0;background:none;color:var(--pen);font:inherit;font-weight:700;text-decoration:underline;padding:4px 0;cursor:pointer}
 .steps li::marker{font:700 22px Caveat,cursive;color:var(--acc)}
 .notes{white-space:pre-wrap}
@@ -326,8 +335,8 @@ const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_W='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const MAMMOTH='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-const APP_VERSION=10;
-const NOVEDADES=['Nuevo: Receta de y La historia. Anotá quién hacía cada receta y su historia (en Editar).','Ajustá las cantidades con ×½, ×2 o ×3 arriba de los ingredientes.','Temporizadores: tocá el tiempo de un paso (por ejemplo ⏱ 40 minutos) y arranca la cuenta regresiva con alarma.'];
+const APP_VERSION=11;
+const NOVEDADES=['Nuevo: Receta de y La historia. Anotá quién hacía cada receta y su historia (en Editar).','Ajustá las cantidades con ×½, ×2 o ×3 arriba de los ingredientes.','Temporizadores: tocá el tiempo de un paso (por ejemplo ⏱ 40 minutos) y arranca la cuenta regresiva con alarma.','Cada vez que abras la app, un 💡 ¿Sabías qué? con algo útil que podés hacer. Se puede apagar.'];
 const W3F_KEY='121abf70-6c7c-4cc2-8d98-c8d01a62ca17';
 const APOYO_URL='https://cafecito.app/savia-legado'; // link para apoyar la app (Mercado Pago, Cafecito, Ko-fi…): cuando esté, aparece el botón
 const APOYO_TXT='☕ Invitame un cafecito';
@@ -835,7 +844,7 @@ async function renderSettings(){
   <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Instalar en el celular</h3>
     ${standalone?'<p style="margin:0">Ya está instalada. ¡Listo!</p>':S.installEvt?`<button class="btn pri" data-act="install">Instalar SAVIA</button>`:ios?'<p style="margin:0">En iPhone: abrila en Safari, tocá el botón <b>Compartir</b> y elegí <b>Agregar a inicio</b>. Así queda con su ícono de cuaderno y iPhone no borra tus recetas.</p>':'<p style="margin:0">En Android: abrí el menú de Chrome (⋮) y elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p>'}
   </section>
-  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a><button class="btn" type="button" data-act="ideas">${I.bulb}Ideas y sugerencias</button><button class="btn pri" type="button" data-act="shareapp">${I.heart}Recomendar la app</button>${APOYO_URL?`<a class="btn" href="${esc(APOYO_URL)}" target="_blank" rel="noopener">${esc(APOYO_TXT)}</a>`:''}</div></section><p class="ver">SAVIA · versión 10</p></div>`;
+  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a><button class="btn" type="button" data-act="ideas">${I.bulb}Ideas y sugerencias</button><button class="btn" type="button" data-act="tiptoggle" aria-pressed="${S.tips!==false}">💡 ¿Sabías qué? al abrir: ${S.tips!==false?'sí':'no'}</button><button class="btn pri" type="button" data-act="shareapp">${I.heart}Recomendar la app</button>${APOYO_URL?`<a class="btn" href="${esc(APOYO_URL)}" target="_blank" rel="noopener">${esc(APOYO_TXT)}</a>`:''}</div></section><p class="ver">SAVIA · versión 11</p></div>`;
 }
 const b64=blob=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(blob)});
 function unb64(d){const [h,b]=d.split(',');const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})}
@@ -885,6 +894,10 @@ document.addEventListener('click',async e=>{
   const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;const id=(location.hash.match(/^#receta-(.+)$/)||[])[1];const r=id&&byId(id);
   switch(a){
   case'close':closeSheet();break;
+  case'tipok':tipClose();break;
+  case'tipnext':tipShow(true);break;
+  case'tipoff':S.tips=false;put('meta',false,'tips');tipClose();toast('Listo. Podés volver a activarlo en Ajustes.');break;
+  case'tiptoggle':S.tips=!S.tips;await put('meta',S.tips,'tips');el.setAttribute('aria-pressed',S.tips);el.textContent='💡 ¿Sabías qué? al abrir: '+(S.tips?'sí':'no');break;
   case'scale':applyScale(+el.dataset.k);break;
   case'timer':e.preventDefault();tmStart(+el.dataset.s,el.dataset.l||'Temporizador');break;
   case'tmp':{const t=TM.list.find(x=>x.id===el.dataset.id);if(t){if(t.left!==null){t.end=Date.now()+t.left*1000;t.left=null}else t.left=(t.end-Date.now())/1000;tmRender()}break}
@@ -1022,8 +1035,31 @@ async function checkUpdate(){if(updShown||Date.now()-lastCheck<6e5)return;lastCh
 function showUpdate(v){updShown=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');
   d.innerHTML=`<span><b>Hay una versión nueva</b><br><span style="opacity:.85;font-size:14px">${esc(v.resumen||'Tocá Actualizar para tener las mejoras. Tus recetas no se tocan.')}</span></span><button class="btn" type="button">Actualizar</button>`;
   d.querySelector('button').addEventListener('click',async()=>{d.querySelector('button').textContent='Actualizando…';try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}location.reload()});document.body.appendChild(d)}
-async function whatsNew(){const seen=await get('meta','seenVersion');await put('meta',APP_VERSION,'seenVersion');if(!seen||seen>=APP_VERSION)return;
-  openSheet(`<h3>¡Novedades!</h3><p style="margin:0">Se actualizó la app. Esto es lo nuevo:</p><ul class="news">${NOVEDADES.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p class="hint" style="margin:0">Tus recetas siguen todas en su lugar.</p><div class="actions"><button class="btn pri" data-act="close">¡Genial!</button></div>`)}
+const TIPS=[
+ 'Podés guardar las recetas de tu mamá como foto: la letra queda tal cual, sin tocarse.',
+ 'En una receta, tocá ×2 arriba de los ingredientes y las cantidades se duplican solas.',
+ 'Los tiempos de los pasos son botones: tocá "⏱ 40 minutos" y arranca un temporizador con alarma.',
+ 'Mientras cocinás, tildá los ingredientes que ya usaste: se tachan para que no te pierdas.',
+ 'Con "Enviar a otro recetario" la receta llega completa, con fotos, a la SAVIA de otra persona.',
+ 'Anotá quién hacía cada receta y su historia: tocá Editar y completá "Receta de" y "La historia".',
+ 'El buscador encuentra por ingrediente: escribí "manzana" y aparecen todas las recetas que la llevan.',
+ '¿No tenés manteca o polvo de hornear? La tabla de Reemplazos te dice con qué cambiarlos.',
+ 'Hacé un respaldo cada tanto desde Ajustes: así no perdés nada si cambiás de celular.',
+ 'Con "Pantalla siempre encendida" el celular no se apaga mientras cocinás con las manos ocupadas.',
+ 'Podés pegar una receta copiada de WhatsApp o de una web: la app separa ingredientes y pasos.',
+ 'Dejá comentarios y fotos de cómo te salió cada receta, para mejorarla la próxima vez.',
+ 'Compartí tus recetas en Instagram o Facebook: la app arma una imagen lista para publicar.',
+ 'Marcá tus favoritas con la estrella y encontralas rápido en el menú de abajo.',
+ '¿Se te ocurre una mejora? Mandala desde 💡 Ideas, en la pantalla principal.'];
+async function tipShow(force){if(!force){if(S.tips===false)return;try{if(sessionStorage.getItem('savia-tip'))return;sessionStorage.setItem('savia-tip','1')}catch(e){}
+  if(!/^#?$/.test(location.hash)||!$('#sheet').hidden)return}
+  const i=(await get('meta','tipIdx').catch(()=>0))||0;put('meta',i+1,'tipIdx').catch(()=>{});
+  let t=$('#tip');if(!t){t=document.createElement('div');t.id='tip';t.className='tip';t.setAttribute('role','status');document.body.appendChild(t)}
+  t.innerHTML=`<b class="h">💡 ¿Sabías qué?</b><p>${esc(TIPS[i%TIPS.length])}</p><div class="tb"><button type="button" data-act="tipok">Entendido</button><button type="button" class="gh" data-act="tipnext">Otro</button><button type="button" class="nm" data-act="tipoff">No mostrar más</button></div>`}
+const tipClose=()=>{const t=$('#tip');if(t)t.remove()};
+addEventListener('hashchange',tipClose);
+async function whatsNew(){const seen=await get('meta','seenVersion');await put('meta',APP_VERSION,'seenVersion');if(!seen||seen>=APP_VERSION)return false;
+  openSheet(`<h3>¡Novedades!</h3><p style="margin:0">Se actualizó la app. Esto es lo nuevo:</p><ul class="news">${NOVEDADES.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p class="hint" style="margin:0">Tus recetas siguen todas en su lugar.</p><div class="actions"><button class="btn pri" data-act="close">¡Genial!</button></div>`);return true}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 
 /* ---------- Recibir lo que te comparten (Android) ---------- */
@@ -1059,11 +1095,11 @@ addEventListener('hashchange',route);
 
 (async()=>{
   await openDB();
-  try{S.recipes=await all('recipes')||[];S.cats=await get('meta','cats')||DEFAULT_CATS.slice();S.lastBackup=await get('meta','lastBackup')||0;S.awake=(await get('meta','awake'))!==false;S.lastOpen=await get('meta','lastOpen')||null}catch(e){S.cats=DEFAULT_CATS.slice()}
+  try{S.recipes=await all('recipes')||[];S.cats=await get('meta','cats')||DEFAULT_CATS.slice();S.lastBackup=await get('meta','lastBackup')||0;S.awake=(await get('meta','awake'))!==false;S.tips=(await get('meta','tips'))!==false;S.lastOpen=await get('meta','lastOpen')||null}catch(e){S.cats=DEFAULT_CATS.slice()}
   if(!idb)setTimeout(()=>toast('Este navegador no deja guardar datos: las recetas se pierden al cerrar.'),600);
   if(location.hash==='#borrador'||location.hash.startsWith('#editar-')&&!S.draft)history.replaceState(null,'',location.pathname);
   route();
-  if(location.hash!=='#recibida')setTimeout(()=>{whatsNew().catch(()=>{});checkUpdate()},800);
+  if(location.hash!=='#recibida')setTimeout(()=>{whatsNew().then(n=>{if(!n)setTimeout(()=>tipShow(),700)}).catch(()=>{});checkUpdate()},800);
   if('serviceWorker' in navigator&&/^https:|localhost|127\.0\.0\.1/.test(location.href))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 }
