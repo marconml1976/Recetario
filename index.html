@@ -121,6 +121,12 @@ a{color:inherit}
 .tip .tb .nm{background:transparent;color:#fff;opacity:.8;text-decoration:underline;padding:0 4px;margin-left:auto;font-weight:600}
 @keyframes tipin{from{transform:translateY(20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.tip{animation:none}}
+.instbox{background:var(--chip);border-radius:18px;padding:16px;margin:16px 0;display:grid;gap:10px}
+.instbox h3{margin:0;font:700 30px/1 Caveat,cursive;color:var(--cover)}
+.instbox ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.bigbtn{border:0;background:var(--cover);color:#fff;border-radius:16px;min-height:56px;padding:0 20px;font:800 18px 'Nunito Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-decoration:none;width:100%}
+.bigbtn.alt{background:var(--pen)}
+.bigbtn svg{width:24px;height:24px;flex:none}
 .linkish{border:0;background:none;color:var(--pen);font:inherit;font-weight:700;text-decoration:underline;padding:4px 0;cursor:pointer}
 .steps li::marker{font:700 22px Caveat,cursive;color:var(--acc)}
 .notes{white-space:pre-wrap}
@@ -335,16 +341,17 @@ const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_W='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const MAMMOTH='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-const APP_VERSION=12;
-const NOVEDADES=['¿Transcribiste una receta en foto? En Editar elegí "Escrita en texto": la transcripción pasa sola a ingredientes y pasos, y después podés borrar la foto.'];
+const APP_VERSION=13;
+const NOVEDADES=['Nuevo: Compartir → Mandar link de la receta. Quien lo recibe toca el link, ve la receta y la guarda con un toque.','Los links para instalar SAVIA ahora abren una página con el botón Instalar y los pasos para cada celular.'];
 const W3F_KEY='121abf70-6c7c-4cc2-8d98-c8d01a62ca17';
 const APOYO_URL='https://cafecito.app/savia-legado'; // link para apoyar la app (Mercado Pago, Cafecito, Ko-fi…): cuando esté, aparece el botón
 const APOYO_TXT='☕ Invitame un cafecito';
 const APP_URL=location.origin+location.pathname.replace(/index\.html$/,'');
 const APP_SHORT=APP_URL.replace(/^https?:\/\//,'').replace(/\/$/,'');
-const APP_MSG=()=>`Te recomiendo *SAVIA · Recetas con legado*, una app gratis para guardar las recetas de la familia.\nGuardás recetas en texto o en foto (¡hasta las escritas a mano!), las encontrás rápido y las compartís por WhatsApp. No hace falta registrarse y funciona sin internet.\nInstalala acá: ${APP_URL}`;
+const APP_MSG=()=>`Te recomiendo *SAVIA · Recetas con legado*, una app gratis para guardar las recetas de la familia.\nGuardás recetas en texto o en foto (¡hasta las escritas a mano!), las encontrás rápido y las compartís por WhatsApp. No hace falta registrarse y funciona sin internet.\nInstalala acá: ${INSTALL_URL}`;
 const SOCIAL_TXT=r=>`${r.title}\n\nDel cuaderno de recetas de mi familia.\nGuardá las tuyas gratis en SAVIA: ${APP_URL}\n\n#recetas #recetasdefamilia #cocinacasera`;
-const INVITE=()=>`Guardá tus recetas gratis en *SAVIA*: ${APP_URL}`;
+const INSTALL_URL=APP_URL+'#instalar';
+const INVITE=()=>`📲 ¿No tenés SAVIA? Instalala gratis con un toque: ${INSTALL_URL}`;
 const SUBS=[
  {k:'Harina leudante',c:'100 g',o:['100 g de harina 0000 + 1 cdita colmada (4 a 5 g) de polvo de hornear'],t:'Tamizá todo junto 2 o 3 veces para que el polvo quede bien repartido.'},
  {k:'Manteca',c:'100 g',o:['75 a 80 g de aceite neutro (unos 85 a 90 ml)','100 g de margarina'],t:'Con aceite funciona bien en tortas, budines y muffins. No sirve para masas hojaldradas, masa sablée ni cremas donde la manteca se bate con azúcar.'},
@@ -394,6 +401,7 @@ const MANUAL=[
  ['Porciones y temporizadores',`<p><b>Porciones:</b> arriba de los ingredientes tocá <b>×½</b>, <b>×2</b> o <b>×3</b> y las cantidades se recalculan (cosas como "una pizca" quedan igual).</p><p><b>Temporizadores:</b> en los pasos, los tiempos aparecen como botón (por ejemplo <b>⏱ 40 minutos</b>). Tocalo y arranca la cuenta regresiva abajo de la pantalla, con alarma y vibración al terminar. Podés tener varios a la vez. Si el celular bloquea la pantalla, la alarma puede no sonar: dejá activada la <b>Pantalla siempre encendida</b>.</p>`],
  ['Ideas y sugerencias',`<p>¿Se te ocurre algo para mejorar SAVIA? Tocá <b>💡 Ideas</b> en los accesos rápidos (o en ⚙ <b>Ajustes</b>), escribí tu idea y tocá <b>Enviar</b>. Si querés respuesta, dejá tu email (es opcional).</p>`],
  ['Recomendar la app',`<p>Tocá el <b>♥</b> de arriba a la derecha en la pantalla principal y mandale el link a quien quieras por WhatsApp. También está en ⚙ <b>Ajustes</b>.</p>`],
+ ['Mandar el link de una receta',`<p>En la receta tocá <b>Compartir → Mandar link de la receta</b>. La otra persona toca el link, ve la receta y la guarda en su SAVIA con <b>Guardar en mi recetario</b>. Si no tiene la app, ahí mismo le aparece el botón para instalarla.</p><p>En iPhone, si la persona ya tiene SAVIA instalada, que copie el link y en la app use <b>Nueva receta → Pegar texto</b>: la receta se abre sola.</p>`],
  ['Recibir una receta de otro recetario',`<p>Te llega un archivo que se llama <b>Abrir con SAVIA…</b></p><ul><li><b>Android:</b> en WhatsApp mantené apretado el archivo → <b>Compartir</b> → <b>SAVIA</b>. Si no aparece, descargalo y en la app andá a <b>Nueva receta → Desde un archivo</b>.</li><li><b>iPhone:</b> tocá el archivo → <b>Compartir</b> → <b>Guardar en Archivos</b>. Después, en la app: <b>Nueva receta → Desde un archivo</b>.</li></ul>`],
  ['Respaldo y celular nuevo',`<p>Como todo se guarda en tu celular, hacé un respaldo cada tanto: ⚙ <b>Ajustes → Preparar respaldo</b> y guardalo en Google Drive o mandátelo por WhatsApp. La app te avisa si pasó más de un mes.</p><p>En un celular nuevo instalá la app y usá <b>Restaurar desde un respaldo</b>: vuelven todas las recetas con fotos y comentarios.</p>`],
  ['Actualizaciones',`<p>Cuando haya una versión nueva aparece un aviso azul con el botón <b>Actualizar</b>. Tus recetas no se tocan.</p>`],
@@ -722,13 +730,13 @@ async function renderSocial(r){
   x.font=`600 30px ${BF}`;x.globalAlpha=.9;x.fillText('Guardá tus recetas gratis · '+APP_SHORT,70,H-foot+118);x.globalAlpha=1;
   return await new Promise(res=>c.toBlob(res,'image/jpeg',.9));
 }
-function recipeText(r){const L=[`*${r.title}*`];const info=[r.category,r.time,r.servings].filter(Boolean).join(' · ');if(info)L.push(`_${info}_`);if(r.from)L.push(`Receta de ${r.from}`);if(r.story)L.push('',`_${r.story}_`);
+function recipeText(r){const L=[`*${r.title}*`];if(S.shareFor===r.id&&S.shareLink)L.push(`👉 Guardala en tu SAVIA con un toque: ${S.shareLink}`);const info=[r.category,r.time,r.servings].filter(Boolean).join(' · ');if(info)L.push(`_${info}_`);if(r.from)L.push(`Receta de ${r.from}`);if(r.story)L.push('',`_${r.story}_`);
   if((r.ingredients||[]).length){L.push('','*Ingredientes*');r.ingredients.forEach(i=>L.push(/^— /.test(i)?'_'+i.slice(2)+'_':'• '+i))}
   if((r.steps||[]).length){L.push('','*Preparación*');r.steps.forEach((s,i)=>L.push(`${i+1}. ${s}`))}
   if(r.kind==='foto'&&r.transcription)L.push('',r.transcription);
   if(r.notes)L.push('','*Notas*',r.notes);L.push('','—',INVITE());return L.join('\n')}
 const slug=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'receta';
-async function prepareShare(r){S.share=null;S.shareRec=null;S.shareSocial=null;S.shareFor=r.id;try{let files=[];
+async function prepareShare(r){S.share=null;S.shareRec=null;S.shareSocial=null;S.shareLink=null;S.shareFor=r.id;recipeLink(r).then(l=>{if(S.shareFor===r.id)S.shareLink=l}).catch(()=>{});try{let files=[];
   if(r.kind==='foto'){let i=0;for(const p of r.photos||[]){const im=await get('images',p);if(im)files.push(new File([im.full],`${slug(r.title)}-${++i}.jpg`,{type:'image/jpeg'}))}}
   else{const b=await renderCard(r);if(b)files.push(new File([b],`${slug(r.title)}.jpg`,{type:'image/jpeg'}))}
   if(S.shareFor===r.id)S.share=files}catch(e){if(S.shareFor===r.id)S.share=[]}
@@ -740,6 +748,7 @@ async function recipeFile(r){const images={};for(const id of recipeImgs(r)){cons
   return new File([JSON.stringify(data)],`Abrir con SAVIA - ${(r.title||'receta').replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,60)}.txt`,{type:'text/plain'})}
 function doShare(r){const foto=r.kind==='foto';const wa='https://wa.me/?text='+encodeURIComponent(recipeText(r));
   openSheet(`<h3>Compartir “${esc(r.title)}”</h3>
+   <button class="choice" data-act="sharelink"><span class="ico">${I.share}</span><span><b>Mandar link de la receta</b><span>Lo más fácil: la otra persona toca el link, ve la receta y la guarda en su SAVIA con un toque.${foto?' (Va el texto; la foto viaja con "Enviar a otro recetario".)':''}</span></span></button>
    <button class="choice" data-act="sharerec"><span class="ico">${I.book}</span><span><b>Enviar a otro recetario</b><span>Llega completa, con fotos y todo. La otra persona la agrega a su app sin cargar nada.</span></span></button>
    <button class="choice" data-act="shareimg"><span class="ico">${I.share}</span><span><b>${foto?'Mandar la foto':'Mandar como imagen'}</b><span>Para cualquiera: la ve en WhatsApp aunque no tenga la app.</span></span></button>
    <a class="choice" href="${esc(wa)}" target="_blank" rel="noopener"><span class="ico">${I.text}</span><span><b>Mandar como texto</b><span>Se abre WhatsApp con la receta escrita.</span></span></a>
@@ -844,7 +853,7 @@ async function renderSettings(){
   <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Instalar en el celular</h3>
     ${standalone?'<p style="margin:0">Ya está instalada. ¡Listo!</p>':S.installEvt?`<button class="btn pri" data-act="install">Instalar SAVIA</button>`:ios?'<p style="margin:0">En iPhone: abrila en Safari, tocá el botón <b>Compartir</b> y elegí <b>Agregar a inicio</b>. Así queda con su ícono de cuaderno y iPhone no borra tus recetas.</p>':'<p style="margin:0">En Android: abrí el menú de Chrome (⋮) y elegí <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p>'}
   </section>
-  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a><button class="btn" type="button" data-act="ideas">${I.bulb}Ideas y sugerencias</button><button class="btn" type="button" data-act="tiptoggle" aria-pressed="${S.tips!==false}">💡 ¿Sabías qué? al abrir: ${S.tips!==false?'sí':'no'}</button><button class="btn pri" type="button" data-act="shareapp">${I.heart}Recomendar la app</button>${APOYO_URL?`<a class="btn" href="${esc(APOYO_URL)}" target="_blank" rel="noopener">${esc(APOYO_TXT)}</a>`:''}</div></section><p class="ver">SAVIA · versión 12</p></div>`;
+  <section class="form"><h3 class="hand" style="margin:0;font-size:30px;color:var(--pen)">Ayuda</h3><div class="linkbtns"><a class="btn" href="#manual">${I.help}Manual de uso</a><a class="btn" href="#equivalencias">${I.swap}Tabla de equivalencias</a><button class="btn" type="button" data-act="ideas">${I.bulb}Ideas y sugerencias</button><button class="btn" type="button" data-act="tiptoggle" aria-pressed="${S.tips!==false}">💡 ¿Sabías qué? al abrir: ${S.tips!==false?'sí':'no'}</button><button class="btn pri" type="button" data-act="shareapp">${I.heart}Recomendar la app</button>${APOYO_URL?`<a class="btn" href="${esc(APOYO_URL)}" target="_blank" rel="noopener">${esc(APOYO_TXT)}</a>`:''}</div></section><p class="ver">SAVIA · versión 13</p></div>`;
 }
 const b64=blob=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(blob)});
 function unb64(d){const [h,b]=d.split(',');const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})}
@@ -895,6 +904,10 @@ document.addEventListener('click',async e=>{
   switch(a){
   case'close':closeSheet();break;
   case'tipok':tipClose();break;
+  case'savelink':saveLinkRecipe();break;
+  case'copyinstall':try{await navigator.clipboard.writeText(location.hash.startsWith('#r=')?location.href:INSTALL_URL);toast('Link copiado')}catch(e){toast('Mantené apretada la dirección de arriba para copiarla')}break;
+  case'sharelink':if(r){const link=S.shareFor===r.id&&S.shareLink?S.shareLink:await recipeLink(r);const text=`*${r.title}* 😋\nTe comparto esta receta de mi recetario. Tocá el link para verla y guardarla:\n${link}\n\n${INVITE()}`;
+    if(navigator.share){try{await navigator.share({text});break}catch(err){if(err&&err.name==='AbortError')break}}location.href='https://wa.me/?text='+encodeURIComponent(text)}break;
   case'tipnext':tipShow(true);break;
   case'tipoff':S.tips=false;put('meta',false,'tips');tipClose();toast('Listo. Podés volver a activarlo en Ajustes.');break;
   case'tiptoggle':S.tips=!S.tips;await put('meta',S.tips,'tips');el.setAttribute('aria-pressed',S.tips);el.textContent='💡 ¿Sabías qué? al abrir: '+(S.tips?'sí':'no');break;
@@ -936,7 +949,7 @@ document.addEventListener('click',async e=>{
     busy('Preparando la lectura…');const t=await ocr(blobs);closeSheet();r.transcription=t.trim();r.updated=Date.now();await put('recipes',r);renderDetail(r.id);if(t.trim())transSheet(r,true);else toast('No pude leer la letra. Probá con Google Lens.')}catch(err){closeSheet();toast(err.message||'No se pudo leer la foto')}break}
   case'npaste':closeSheet();pasteSheet(null);break;
   case'clipread':try{const t=await navigator.clipboard.readText();if(t)$('#pasteIn').value=t;else toast('El portapapeles está vacío')}catch(err){toast('Mantené apretado el cuadro y elegí Pegar')}break;
-  case'pasteok':{const t=$('#pasteIn').value.trim();if(!t){toast('Pegá el texto primero');break}const tg=S._pasteTarget;S._pasteTarget=null;closeSheet();
+  case'pasteok':{const t=$('#pasteIn').value.trim();if(!t){toast('Pegá el texto primero');break}{const lm=t.match(/#r=([A-Za-z0-9_-]+)/);if(lm&&!S._pasteTarget){closeSheet();go('r='+lm[1]);break}}const tg=S._pasteTarget;S._pasteTarget=null;closeSheet();
     if(tg){const rr=byId(tg);if(rr){rr.transcription=t;rr.updated=Date.now();await put('recipes',rr);renderDetail(rr.id);transSheet(rr,true)}}
     else{const p=parseRecipe(t);S.draft=newDraft({...p,kind:'texto',_imported:true});go('borrador')}break}
   case'shareimg':if(r)shareFiles(S.shareFor===r.id?S.share:null,r.title,'Lo guardé en Descargas: adjuntalo en WhatsApp.',`*${r.title}*\nCompartida desde *SAVIA*, el cuaderno de recetas de la familia.\n${INVITE()}`);break;
@@ -975,7 +988,7 @@ document.addEventListener('click',async e=>{
       <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${I.share}Mandar por WhatsApp</a><button class="btn" type="button" data-act="copyapp">Copiar el link</button>`);break}
   case'copyapp':try{await navigator.clipboard.writeText(APP_URL);toast('Link copiado')}catch(err){toast(APP_URL)}break;
   case'jump':{const t=document.getElementById(el.dataset.id);if(t){const y=t.getBoundingClientRect().top+scrollY-140;scrollTo({top:y,behavior:'smooth'})}break}
-  case'install':if(S.installEvt){S.installEvt.prompt();S.installEvt=null;renderSettings()}break;
+  case'install':if(S.installEvt){const ev=S.installEvt;S.installEvt=null;ev.prompt();try{await ev.userChoice}catch(e){}route()}break;
   }
 });
 
@@ -996,6 +1009,55 @@ function transSheet(r,fresh){const noIng=!(r.ingredients||[]).length;
   $('#transOk').addEventListener('click',async()=>{const t=$('#transIn').value.trim();r.transcription=t;
     const ck=$('#transIng');if(ck&&ck.checked&&t){try{const ing=parseRecipe(t).ingredients||[];if(ing.length)r.ingredients=ing}catch(e){}}
     r.updated=Date.now();await put('recipes',r);closeSheet();renderDetail(r.id);toast('Guardado. La foto original sigue igual.')})}
+
+/* ---------- Link de receta (la receta viaja dentro del link) ---------- */
+const b64u=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const b=atob(t);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+async function pipe(u8,stream){const r=new Blob([u8]).stream().pipeThrough(stream);return new Uint8Array(await new Response(r).arrayBuffer())}
+async function recipeLink(r){const o={t:r.title,c:r.category,i:r.kind==='foto'&&!(r.ingredients||[]).length?undefined:r.ingredients,s:r.steps,n:r.notes,tm:r.time,sv:r.servings,f:r.from,h:r.story,g:r.tags,x:r.kind==='foto'?r.transcription:undefined};
+  for(const k in o)if(o[k]==null||o[k]===''||(Array.isArray(o[k])&&!o[k].length))delete o[k];
+  const raw=new TextEncoder().encode(JSON.stringify(o));let code;
+  try{if(!window.CompressionStream)throw 0;code='z'+b64u(await pipe(raw,new CompressionStream('deflate-raw')))}catch(e){code='j'+b64u(raw)}
+  return APP_URL+'#r='+code}
+async function decodeLink(code){const u=ub64(code.slice(1));const raw=code[0]==='z'?await pipe(u,new DecompressionStream('deflate-raw')):u;const o=JSON.parse(new TextDecoder().decode(raw));
+  return{title:o.t||'Receta',category:o.c||'',ingredients:o.i||[],steps:o.s||[],notes:o.n||'',time:o.tm||'',servings:o.sv||'',from:o.f||'',story:o.h||'',tags:o.g||[],transcription:o.x||''}}
+async function renderSharedLink(code){$('#fab').hidden=true;let r;try{r=await decodeLink(code)}catch(e){toast('No pude abrir la receta de ese link');return go('')}
+  r.id='compartida';r.kind='texto';if(!r.ingredients.length&&!r.steps.length&&r.transcription){try{const p=parseRecipe(r.transcription);r.ingredients=p.ingredients||[];r.steps=p.steps||[]}catch(e){}}
+  S.linkRecipe=r;const app=$('#app');
+  app.innerHTML=`${bar('Te compartieron una receta','#')}<div class="wrap"><article class="page"><h1>${esc(r.title)}</h1>
+    <div class="meta">${[r.category,r.time&&'⏱ '+r.time,r.servings&&'🍽 '+r.servings].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('<span>·</span>')}</div>
+    ${r.from||r.story?`<div class="legado">${r.from?`<div class="who">Receta de ${esc(r.from)}</div>`:''}${r.story?`<p class="story">${esc(r.story)}</p>`:''}</div>`:''}
+    <button class="bigbtn" type="button" data-act="savelink" style="margin:14px 0">${I.book}Guardar en mi recetario</button>
+    ${ingList(r)}${r.steps.length?`<h2>Preparación</h2><ol class="steps">${r.steps.map(x=>`<li>${stepHTML(x,r.title)}</li>`).join('')}</ol>`:''}
+    ${!r.ingredients.length&&!r.steps.length&&r.transcription?`<h2>Receta</h2><p class="notes">${esc(r.transcription)}</p>`:''}
+    ${r.notes?`<h2>Notas</h2><p class="notes">${esc(r.notes)}</p>`:''}</article>
+    ${isInstalled()?'':installBox(true)}</div>`;
+  ingWire(r)}
+async function saveLinkRecipe(){const r=S.linkRecipe;if(!r)return;const now=Date.now();
+  const rec=Object.assign(newDraft({}),{title:r.title,category:r.category,ingredients:r.ingredients,steps:r.steps,notes:r.notes,time:r.time,servings:r.servings,from:r.from,story:r.story,tags:r.tags,transcription:r.transcription,kind:'texto',created:now,updated:now});
+  for(const k of Object.keys(rec))if(k.startsWith('_'))delete rec[k];
+  if(rec.category&&!S.cats.includes(rec.category)){S.cats.push(rec.category);await put('meta',S.cats,'cats')}
+  await put('recipes',rec);S.recipes.push(rec);S.linkRecipe=null;history.replaceState(null,'',location.pathname);
+  go('receta-'+rec.id);toast(isInstalled()||!isIOS()?'¡Receta guardada en tu recetario!':'Guardada. Instalá la app para tenerla siempre a mano.')}
+
+/* ---------- Instalar (página fácil para quien recibe el link) ---------- */
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isInstalled=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const inAppBrowser=()=>/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/i.test(navigator.userAgent);
+function installBox(compact){const ios=isIOS(),inapp=inAppBrowser(),notSafari=ios&&/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+  let body;
+  if(isInstalled())body=`<p style="margin:0">¡Ya tenés SAVIA instalada! 🎉</p><a class="bigbtn" href="#">Ir a mis recetas</a>`;
+  else if(inapp)body=`<p style="margin:0">Estás viendo SAVIA dentro de otra app. Para instalarla:</p><ol><li>Tocá el menú <b>⋮</b> o <b>···</b> de arriba.</li><li>Elegí <b>Abrir en ${ios?'Safari':'Chrome'}</b> (o "Abrir en el navegador").</li><li>Ahí vas a ver el botón para instalar.</li></ol><button class="bigbtn alt" type="button" data-act="copyinstall">Copiar el link</button>`;
+  else if(S.installEvt)body=`<button class="bigbtn" type="button" data-act="install">📲 Instalar SAVIA</button><p class="hint" style="margin:0">Es gratis, no pide registrarse y queda como una app más en tu celular.</p>`;
+  else if(notSafari)body=`<p style="margin:0">En iPhone se instala desde <b>Safari</b>:</p><ol><li>Copiá el link con el botón de abajo.</li><li>Abrí <b>Safari</b> y pegalo arriba.</li><li>Tocá <b>Compartir</b> (el cuadrado con la flecha) → <b>Agregar a inicio</b>.</li></ol><button class="bigbtn alt" type="button" data-act="copyinstall">Copiar el link</button>`;
+  else if(ios)body=`<ol><li>Tocá <b>Compartir</b> abajo (el cuadrado con la flecha hacia arriba).</li><li>Bajá y elegí <b>Agregar a inicio</b>.</li><li>Tocá <b>Agregar</b>. ¡Listo! Aparece el ícono rojo de SAVIA.</li></ol>`;
+  else body=`<ol><li>Tocá el menú <b>⋮</b> arriba a la derecha.</li><li>Elegí <b>Instalar app</b> (o <b>Agregar a la pantalla principal</b> → <b>Instalar</b>).</li><li>¡Listo! Aparece el ícono rojo de SAVIA.</li></ol><p class="hint" style="margin:0">Si no aparece la opción, esperá unos segundos y volvé a abrir el menú.</p>`;
+  return`<section class="instbox"><h3>${compact?'¿Querés SAVIA en tu celular?':'Instalá SAVIA'}</h3>${body}</section>`}
+function renderInstall(){$('#fab').hidden=true;$('#app').innerHTML=`<div class="wrap home"><header class="hhead"><div><h1 class="brand">SAVIA</h1><div class="tag">Recetas con legado</div></div></header>
+  <div class="hero"><div class="rings" aria-hidden="true"></div><small>Gratis · sin registrarse · funciona sin internet</small><h2>Guardá las recetas de tu familia para siempre</h2><p>En texto o en foto, hasta las escritas a mano. Y compartilas por WhatsApp.</p></div>
+  ${installBox(false)}<p style="text-align:center"><a class="linkish" href="#">Prefiero usarla desde el navegador</a></p></div>`}
+addEventListener('beforeinstallprompt',()=>{setTimeout(()=>{const h=location.hash;if(h==='#instalar')renderInstall();else if(h.startsWith('#r=')&&S.linkRecipe){const b=$('.instbox');if(b)b.outerHTML=installBox(true)}},50)});
+addEventListener('appinstalled',()=>{toast('¡SAVIA quedó instalada! Buscá el ícono rojo en tu celular.');if(location.hash==='#instalar')renderInstall()});
 
 /* ---------- Ideas y sugerencias (llegan por email, sin mostrar la dirección) ---------- */
 function ideasSheet(){openSheet(`<h3>Ideas y sugerencias</h3><p class="hint" style="margin:0">¿Qué le agregarías o cambiarías a SAVIA? Leemos todo.</p>
@@ -1087,6 +1149,8 @@ async function route(){
   S.awakeWanted=false;keepAwake(false);
   scrollTo(0,0);
   if(h==='recibida')return handleInbox();
+  if(h.startsWith('r='))return renderSharedLink(h.slice(2));
+  if(h==='instalar')return renderInstall();
   if(h.startsWith('receta-'))return renderDetail(h.slice(7));
   if(h.startsWith('editar-')){const r=byId(h.slice(7));if(!r)return go('');if(!S.draft||S.draft.id!==r.id)startEdit(r);return renderEdit()}
   if(h==='borrador')return S.draft?renderEdit():go('');
